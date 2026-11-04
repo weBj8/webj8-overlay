@@ -1,0 +1,13 @@
+ElyOffice's live dynamic-array patch calls FormulaBuffer methods but only
+sees the forward declaration. Include its definition in the XLSX importer.
+
+--- a/sc/source/filter/oox/sheetdatacontext.cxx
++++ b/sc/source/filter/oox/sheetdatacontext.cxx
+@@ -32,6 +32,7 @@
+ #include <oox/token/tokens.hxx>
+ #include <addressconverter.hxx>
+ #include <biffhelper.hxx>
++#include <formulabuffer.hxx>
+ #include <formulaparser.hxx>
+ #include <richstringcontext.hxx>
+ #include <sal/log.hxx>

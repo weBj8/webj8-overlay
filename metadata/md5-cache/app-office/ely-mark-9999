@@ -1,0 +1,16 @@
+BDEPEND=>=dev-vcs/git-1.8.2.1[curl] || ( >=dev-lang/rust-bin-1.98.1:* >=dev-lang/rust-1.98.1:* ) virtual/pkgconfig
+DEFINED_PHASES=compile configure install postinst postrm preinst prepare setup test unpack
+DEPEND=dev-libs/openssl:= dev-libs/wayland media-libs/fontconfig media-libs/freetype:2 net-misc/curl x11-libs/libX11 x11-libs/libxcb x11-libs/libxkbcommon[X]
+DESCRIPTION=Markdown editor from the ElyOffice suite
+EAPI=8
+HOMEPAGE=https://github.com/ELY-Open-Source/ElyOffice
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=ely-office
+IUSE=debug
+LICENSE=MIT Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0 CC0-1.0 CDLA-Permissive-2.0 ISC MPL-2.0 UoI-NCSA Unicode-3.0 ZLIB OFL-1.1 AGPL-3 Apache-2.0 BSD BSD-2 GPL-2 IJG ZLIB
+PROPERTIES=live
+RDEPEND=dev-libs/openssl:= dev-libs/wayland media-libs/fontconfig media-libs/freetype:2 net-misc/curl x11-libs/libX11 x11-libs/libxcb x11-libs/libxkbcommon[X] !app-office/ely-mark-bin media-libs/vulkan-loader x11-misc/xdg-utils dev-vcs/git dev-vcs/git-lfs
+RESTRICT=test
+SLOT=0
+_eclasses_=cargo	bff30f59ca59b09857b787ac644b2e4c	desktop	e447b5f77146d69797e9f03ff177f3f1	ely-office	b1c009ff09f2c8a1ce5e8379d84d1575	flag-o-matic	fd3558f73f6503093adee69adf41020d	git-r3	e6c2f983e006e805160436c75a0c1562	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	rust	552cca5ca7af2571f710cc2177327f0a	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg	3ef49a87c52c8b77c476351195dfe575	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
+_md5_=a4768ed0f64261db2714cc674729cd89
