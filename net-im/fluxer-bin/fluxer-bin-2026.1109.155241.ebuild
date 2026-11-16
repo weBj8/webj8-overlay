@@ -7,7 +7,7 @@ inherit unpacker xdg
 
 DESCRIPTION="Free and open source instant messaging and VoIP chat app"
 HOMEPAGE="https://fluxer.app https://github.com/fluxerapp/fluxer"
-SRC_URI="https://api.fluxer.app/dl/desktop/canary/linux/x64/${PV}/deb -> ${P}-amd64.deb"
+SRC_URI="https://pkgs.fluxer.com/desktop/canary/linux/x64/${PV}/deb -> ${P}-amd64.deb"
 
 S=${WORKDIR}
 

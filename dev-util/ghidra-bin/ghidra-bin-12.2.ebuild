@@ -7,7 +7,7 @@ inherit desktop xdg
 
 MY_PN="${PN%-bin}"
 MY_P="${MY_PN}_${PV}_PUBLIC"
-PUBLIC_DATE="20260921"
+PUBLIC_DATE="20261016"
 
 DESCRIPTION="Software reverse engineering framework"
 HOMEPAGE="https://github.com/NationalSecurityAgency/ghidra"
@@ -21,7 +21,7 @@ KEYWORDS="~amd64"
 BDEPEND="app-arch/unzip"
 RDEPEND="
 	app-shells/bash
-	>=virtual/jdk-21:*
+	>=virtual/jdk-25:*
 	!dev-util/ghidra
 "
 
