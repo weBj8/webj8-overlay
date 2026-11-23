@@ -64,7 +64,7 @@ case ${PN} in
 	ely-pdf|ely-mark)
 		LICENSE+=" AGPL-3 Apache-2.0 BSD BSD-2 GPL-2 IJG ZLIB"
 		if [[ ${PV} != 9999 ]]; then
-			SRC_URI+=" https://github.com/ELY-Open-Source/ElyOffice/releases/download/v${PV}/ElyOffice-${PV}-38d4cc30dbff-upstream-source.tar.gz"
+			SRC_URI+=" https://github.com/ELY-Open-Source/ElyOffice/releases/download/v${PV}/ElyOffice-${PV}-b8b230d66d79-upstream-source.tar.gz"
 		fi
 		;;
 esac
@@ -89,15 +89,15 @@ ely-office_src_unpack() {
 				[[ ${rev} =~ ^[0-9a-f]{40}$ ]] || die "Cannot find pinned MuPDF revision"
 				# The pinned commit can be outside MuPDF's default branch.
 				EGIT_CLONE_TYPE=mirror git-r3_fetch https://github.com/ArtifexSoftware/mupdf.git "${rev}"
-				git-r3_checkout https://github.com/ArtifexSoftware/mupdf.git "${S}/reference/mupdf"
+				git-r3_checkout https://github.com/ArtifexSoftware/mupdf.git "${S}/engines/mupdf-src"
 				;;
 		esac
 	else
 		cargo_src_unpack
 		case ${PN} in
 			ely-pdf|ely-mark)
-				mkdir -p "${S}/reference" || die
-				mv "${WORKDIR}/mupdf-src" "${S}/reference/mupdf" || die
+				mkdir -p "${S}/engines" || die
+				mv "${WORKDIR}/mupdf-src" "${S}/engines/mupdf-src" || die
 				;;
 		esac
 	fi
@@ -114,12 +114,14 @@ ely-office_src_prepare() {
 	case ${PN} in
 		ely-pdf|ely-mark)
 			if [[ ${PV} == 9999 ]]; then
-				pushd reference/mupdf > /dev/null || die
+				pushd engines/mupdf-src > /dev/null || die
 				eapply "${S}"/patches/mupdf/*.patch
 				popd > /dev/null || die
 			fi
 			# Use Gentoo's shared OpenSSL instead of requiring libcrypto.a.
-			sed -i 's/PathBuf::from(openssl(\&root, "libdir")).join(crypto).display()/"-lcrypto"/' \
+			sed -i \
+				-e '/assert!(crypto\.is_file()/d' \
+				-e 's|println!("cargo:rustc-link-arg-bin={bin}={}", crypto\.display());|println!("cargo:rustc-link-arg-bin={bin}=-lcrypto");|' \
 				crates/ely-pdf-worker/build.rs || die
 			;;
 	esac
@@ -138,7 +140,7 @@ ely-office_src_compile() {
 	case ${PN} in
 		ely-pdf|ely-mark)
 			tc-export CC CXX AR
-			emake -C reference/mupdf OUT="${S}/engines/mupdf-build" \
+			emake -C engines/mupdf-src OUT="${S}/engines/mupdf-build" \
 				build=release HAVE_X11=no HAVE_GLUT=no HAVE_CURL=no \
 				HAVE_LIBCRYPTO=yes tesseract=yes LIB_CFLAGS="${CFLAGS} -fPIC" \
 				libs "${S}/engines/mupdf-build/libmupdf-pkcs7.a"

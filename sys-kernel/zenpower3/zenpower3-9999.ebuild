@@ -27,9 +27,9 @@ SLOT="0"
 
 CONFIG_CHECK="HWMON PCI AMD_NB"
 
-PATCHES="
-	${FILESDIR}/${P}-use-symlink-to-detect-kernel-version.patch
-"
+PATCHES=(
+	"${FILESDIR}/${P}-use-symlink-to-detect-kernel-version.patch"
+)
 
 src_compile() {
 	MODULES_MAKEARGS+=(

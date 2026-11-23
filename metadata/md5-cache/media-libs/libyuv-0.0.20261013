@@ -1,0 +1,16 @@
+BDEPEND=test? ( dev-cpp/gtest ) app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install prepare test unpack
+DEPEND=media-libs/libjpeg-turbo:0=
+DESCRIPTION=Library for YUV conversion and scaling
+EAPI=8
+HOMEPAGE=https://chromium.googlesource.com/libyuv/libyuv
+INHERIT=cmake edo
+IUSE=test
+KEYWORDS=~amd64 ~x86
+LICENSE=BSD
+RDEPEND=media-libs/libjpeg-turbo:0=
+RESTRICT=!test? ( test ) mirror
+SLOT=0
+SRC_URI=https://chromium.googlesource.com/libyuv/libyuv/+archive/58d817ed81e8fe8b06a58576d639cd56b19526d3.tar.gz -> libyuv-0.0.20261013.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	edob	357e125b8c5cad0deccb625e537ea831	edo	e472083829a6e7ff43a197cf536728a2
+_md5_=c35ab93e03ff812d6bf8dbce4abf2da0

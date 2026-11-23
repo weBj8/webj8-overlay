@@ -1,0 +1,14 @@
+BDEPEND=app-arch/ar app-arch/tar
+DEFINED_PHASES=install postinst postrm unpack
+DEPEND=dev-libs/glib:2 dev-libs/openssl:0/1.1 net-libs/webkit-gtk:4.1 x11-libs/gtk+:3 x11-libs/gdk-pixbuf:2 dev-libs/libsoup:2.4 sys-apps/systemd virtual/libc virtual/libgcc x11-themes/hicolor-icon-theme app-arch/ar app-arch/tar
+DESCRIPTION=Meowpad v2 配置器
+EAPI=8
+HOMEPAGE=https://desu.life/
+INHERIT=desktop xdg-utils
+KEYWORDS=~amd64
+LICENSE=MIT
+RDEPEND=dev-libs/glib:2 dev-libs/openssl:0/1.1 net-libs/webkit-gtk:4.1 x11-libs/gtk+:3 x11-libs/gdk-pixbuf:2 dev-libs/libsoup:2.4 sys-apps/systemd virtual/libc virtual/libgcc x11-themes/hicolor-icon-theme
+SLOT=0
+SRC_URI=https://assets.desu.life/device/app/resources/MeowpadConfiguratorForV2_v1.1.0_linux.deb https://raw.githubusercontent.com/desu-life/MeowpadConfigurator/refs/heads/2.0-meowpad/LICENSE -> meowpad-configurator-bin-LICENSE.txt
+_eclasses_=desktop	e447b5f77146d69797e9f03ff177f3f1	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
+_md5_=0ab4859ce4f35f755a44eafff753f4f1

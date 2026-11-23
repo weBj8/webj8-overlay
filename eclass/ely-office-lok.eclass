@@ -133,6 +133,7 @@ BDEPEND="
 	dev-perl/Archive-Zip
 	dev-util/gperf
 	dev-util/patchelf
+	dev-vcs/git
 	llvm-core/clang
 	sys-devel/bison
 	sys-devel/flex
@@ -158,11 +159,10 @@ ely-office-lok_src_prepare() {
 	local pin
 	pin=$(awk '$1 == "fetch" && $2 == "libreoffice-core" { print $4 }' "${office}/scripts/fetch-references.sh")
 	[[ ${pin} == ${_ELY_LO_REV} ]] || die "LibreOffice pin changed; update engine distfiles"
-	eapply "${office}"/patches/libreoffice/*.patch
-	eapply "${FILESDIR}/${PN}-svlockbytes-visibility.patch"
-	if [[ ${PV} == 9999 ]]; then
-		eapply "${FILESDIR}/${PN}-formulabuffer-include.patch"
-	fi
+	local p
+	for p in "${office}"/patches/libreoffice/*.patch; do
+		git apply "${p}" || die "Failed to apply ${p##*/}"
+	done
 	default
 }
 

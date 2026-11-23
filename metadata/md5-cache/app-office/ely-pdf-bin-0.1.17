@@ -1,0 +1,15 @@
+DEFINED_PHASES=install postinst postrm preinst unpack
+DESCRIPTION=PDF editor with OCR from the ElyOffice suite (upstream binaries)
+EAPI=8
+HOMEPAGE=https://github.com/ELY-Open-Source/ElyOffice
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=ely-office-bin
+KEYWORDS=~amd64
+LICENSE=MIT Apache-2.0 BSD BSD-2 ISC LGPL-2.1 OFL-1.1 ZLIB AGPL-3
+RDEPEND=!app-office/ely-pdf app-crypt/mit-krb5 dev-libs/expat dev-libs/gmp:0 dev-libs/libgpg-error dev-libs/wayland media-libs/alsa-lib media-libs/fontconfig media-libs/freetype:2 media-libs/harfbuzz media-libs/mesa media-libs/vulkan-loader media-libs/libglvnd dev-libs/fribidi net-misc/curl sys-apps/util-linux >=sys-libs/glibc-2.28 virtual/zlib virtual/libintl x11-libs/libX11 x11-libs/libxcb x11-misc/xdg-utils
+REQUIRED_USE=elibc_glibc
+RESTRICT=bindist strip
+SLOT=0
+SRC_URI=https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.17/ely-office_0.1.17-1_amd64.deb
+_eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	unpacker	4332a3f8fa974013f54f3bf39bab0de4	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	xdg	3ef49a87c52c8b77c476351195dfe575	ely-office-bin	618ca485758ae9617e6b61811c31f814
+_md5_=310eaad3a0bbfa95062b8f2ab9e5264e

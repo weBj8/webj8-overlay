@@ -233,6 +233,7 @@ src_configure() {
 		-DSLIC3R_PCH=OFF
 		-DSLIC3R_STATIC=OFF
 		-DOPENVDB_FIND_MODULE_PATH="/usr/$(get_libdir)/cmake/OpenVDB"
+		$([[ ${PV} == 9999 ]] && echo -DSLIC3R_OPENVDB=ON)
 		# Resolve Eigen before the incompatible system-3.4 config.
 		-DCMAKE_PREFIX_PATH="${WORKDIR}/deps-root/usr"
 		-DEigen3_ROOT="${WORKDIR}/deps-root/usr"

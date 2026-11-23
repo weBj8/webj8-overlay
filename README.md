@@ -5,8 +5,8 @@ webj8 gentoo overlay
 
 | Package | Release source | Live source | Upstream binary |
 | --- | --- | --- | --- |
-| `x11-terms/elyterminal` | `0.2.2` | `9999` | `elyterminal-bin-0.2.2` |
-| `app-office/ely-{doc,mail,mark,pdf,show,table,tree}` | `0.1.13` | `9999` | `ely-<app>-bin-0.1.13` |
+| `x11-terms/elyterminal` | `0.2.6` | `9999` | `elyterminal-bin-0.2.6` |
+| `app-office/ely-{doc,mail,mark,pdf,show,table,tree}` | `0.1.17` | `9999` | `ely-<app>-bin-0.1.17` |
 
 Release packages are keyworded `~amd64`; live packages require an explicit
 `**` keyword acceptance. Source and binary variants of the same app conflict.

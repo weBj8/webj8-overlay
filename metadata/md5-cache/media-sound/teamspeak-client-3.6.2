@@ -1,0 +1,16 @@
+DEFINED_PHASES=install postinst postrm preinst prepare unpack
+DESCRIPTION=Client software for quality voice communication over the internet
+EAPI=8
+HOMEPAGE=https://www.teamspeak.com/
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=desktop unpacker xdg
+IUSE=+alsa pulseaudio
+KEYWORDS=-* ~amd64
+LICENSE=Apache-2.0 BSD GPL-2 GPL-3 LGPL-2.1 LGPL-3 MIT openssl teamspeak3
+RDEPEND=dev-libs/expat dev-libs/glib:2 dev-libs/libevent:0/2.1-7 dev-libs/libxml2-compat:2 dev-libs/libxslt dev-libs/nspr dev-libs/nss media-libs/alsa-lib media-libs/fontconfig media-libs/freetype media-libs/lcms:2 media-libs/libglvnd[X] sys-apps/dbus sys-apps/pciutils sys-devel/gcc:* virtual/zlib x11-libs/libICE x11-libs/libSM x11-libs/libX11 x11-libs/libXcomposite x11-libs/libXdamage x11-libs/libXext x11-libs/libXfixes x11-libs/libXi x11-libs/libXrandr x11-libs/libXrender x11-libs/libXtst x11-libs/libxcb x11-libs/libxkbcommon[X] x11-libs/xcb-util-image x11-libs/xcb-util-keysyms x11-libs/xcb-util-renderutil x11-libs/xcb-util-wm pulseaudio? ( media-libs/libpulse )
+REQUIRED_USE=elibc_glibc || ( alsa pulseaudio )
+RESTRICT=bindist mirror strip
+SLOT=3
+SRC_URI=https://files.teamspeak-services.com/releases/client/3.6.2/TeamSpeak3-Client-linux_amd64-3.6.2.run
+_eclasses_=desktop	e447b5f77146d69797e9f03ff177f3f1	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	unpacker	4332a3f8fa974013f54f3bf39bab0de4	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=40e49f6d226c4f31a1e0c26a08656472
