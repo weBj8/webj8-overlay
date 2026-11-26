@@ -49,6 +49,9 @@ RDEPEND="
 DEPEND="${RDEPEND}
 	media-libs/ladspa-sdk
 "
+RDEPEND+="
+	media-libs/lsp-plugins[lv2]
+"
 BDEPEND="
 	dev-libs/appstream
 	sys-devel/gettext
@@ -72,8 +75,8 @@ pkg_postinst() {
 	xdg_pkg_postinst
 
 	optfeature_header "Install optional audio plugins:"
-	optfeature "limiter, exciter, bass enhancer and others" media-plugins/calf
-	optfeature "equalizer, compressor, delay, loudness" media-libs/lsp-plugins
+	optfeature "bass enhancer, crusher, deesser, exciter, reverb, stereo tools" media-plugins/calf[lv2]
 	optfeature "maximizer" media-plugins/zam-plugins
 	optfeature "bass loudness" media-plugins/mda-lv2
+	optfeature "autotune" media-plugins/x42-plugins
 }
