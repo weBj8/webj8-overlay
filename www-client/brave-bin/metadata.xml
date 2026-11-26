@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Stllok</name>
+		<email>osustllok@gmail.com</email>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">brave/brave-browser</remote-id>
+		<bugs-to>https://github.com/brave/brave-browser/issues</bugs-to>
+	</upstream>
+	<use>
+		<flag name="suid">Install the SUID chrome-sandbox helper as a fallback when unprivileged user namespaces are disabled</flag>
+	</use>
+</pkgmetadata>

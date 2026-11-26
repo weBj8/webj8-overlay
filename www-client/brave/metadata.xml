@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Stllok</name>
+		<email>osustllok@gmail.com</email>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">brave/brave-core</remote-id>
+		<remote-id type="github">brave/brave-browser</remote-id>
+		<bugs-to>https://github.com/brave/brave-browser/issues</bugs-to>
+	</upstream>
+	<use>
+		<flag name="ai-chat">Enable Brave Leo AI chat assistant</flag>
+		<flag name="brave-news">Enable Brave News feed integration</flag>
+		<flag name="brave-rewards">Enable Brave Rewards and Brave Ads support</flag>
+		<flag name="brave-talk">Enable Brave Talk video conferencing integration</flag>
+		<flag name="brave-wallet">Enable built-in Brave Wallet cryptocurrency wallet</flag>
+		<flag name="hangouts">Enable Hangouts Services extension for Google Meet/Hangouts</flag>
+		<flag name="official">Enable official-style release build optimizations</flag>
+		<flag name="playlist">Enable Brave Playlist media collection feature</flag>
+		<flag name="proprietary-codecs">Enable proprietary media codecs (H.264, HEVC, AAC)</flag>
+		<flag name="speedreader">Enable Brave Speedreader clutter-free reading mode</flag>
+		<flag name="suid">Install the SUID chrome-sandbox helper as a fallback when unprivileged user namespaces are disabled</flag>
+		<flag name="tor">Enable Private Windows with Tor integration</flag>
+		<flag name="wayback-machine">Enable Wayback Machine prompt for 404 pages</flag>
+		<flag name="web-discovery">Enable Brave Web Discovery Project support</flag>
+		<flag name="widevine">Enable Widevine CDM support for DRM-protected media</flag>
+	</use>
+</pkgmetadata>

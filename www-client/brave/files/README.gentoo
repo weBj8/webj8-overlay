@@ -1,0 +1,41 @@
+Brave Browser (source build) on Gentoo
+======================================
+
+Build provenance
+----------------
+This ebuild compiles Brave Browser from the Manifest-verified brave-core
+release tag together with the matching upstream Chromium source tree and
+Brave DEPS synced via brave-core's sync.ts / depot_tools / gclient, and
+JavaScript build dependencies installed with a Manifest-verified pnpm
+tarball using --frozen-lockfile.
+
+Because upstream publishes no offline Chromium + DEPS + npm bundle for
+brave-core, RESTRICT="network-sandbox" is enabled to allow the pinned
+checkout and locked pnpm installation during src_configure. Compilation
+uses Chromium's hermetic Clang/Rust toolchain while linking against
+Gentoo's system libraries (use_sysroot=false).
+
+Portage manages updates; upstream auto-update notifications and updaters
+are disabled at build time.
+
+Runtime configuration
+---------------------
+Additional command-line flags can be placed (one flag or token per line,
+'#' comments supported) in:
+  - /etc/brave/flags.conf (system-wide)
+  - ~/.config/brave-flags.conf (per-user)
+
+For native Wayland support (when built with USE="wayland"), add:
+  --ozone-platform-hint=auto
+
+For VA-API hardware video decoding (when built with USE="vaapi"), add:
+  --enable-features=AcceleratedVideoDecodeLinuxGL
+
+Sandbox
+-------
+Chromium uses unprivileged user namespaces when available in the kernel.
+With USE="suid" enabled, /opt/brave.com/brave/chrome-sandbox is installed
+with mode 4711 as a fallback when user namespaces are disabled.
+
+Source and binary packages (www-client/brave and www-client/brave-bin)
+conflict because both install to /opt/brave.com/brave and /usr/bin/brave-browser.
