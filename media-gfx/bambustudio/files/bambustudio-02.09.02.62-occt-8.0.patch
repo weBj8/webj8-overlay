@@ -1,0 +1,33 @@
+From: webj8-overlay maintainer
+Subject: Include TDF_LabelSequence.hxx explicitly for OpenCASCADE 8.0
+
+--- a/src/libslic3r/Format/STEP.cpp
++++ b/src/libslic3r/Format/STEP.cpp
+@@ -35,6 +35,7 @@
+ #include "TopoDS_Builder.hxx"
+ #include "TopoDS.hxx"
+ #include "TDataStd_Name.hxx"
++#include "TDF_LabelSequence.hxx"
+ #include "TCollection_AsciiString.hxx"
+ #include "TCollection_ExtendedString.hxx"
+ #include "libslic3r/Utils.hpp"
+diff --git a/src/libslic3r/Shape/TextShape.cpp b/src/libslic3r/Shape/TextShape.cpp
+--- a/src/libslic3r/Shape/TextShape.cpp
++++ b/src/libslic3r/Shape/TextShape.cpp
+@@ -26,6 +26,7 @@
+ #include "Font_BRepFont.hxx"
+ #include "Font_BRepTextBuilder.hxx"
+ #include "BRepPrimAPI_MakePrism.hxx"
++#include "TColStd_SequenceOfHAsciiString.hxx"
+ #include "Font_FontMgr.hxx"
+ #include "libslic3r/Log.hpp"
+ 
+@@ -132,7 +133,7 @@ static bool TextToBRep(const char* text, const char* font, const float theTextHe
+     // get the text width
+     text_width                  = 0;
+     NCollection_String coll_str = aText;
+-    for (NCollection_Utf8Iter anIter = coll_str.Iterator(); *anIter != 0;) {
++    for (auto anIter = coll_str.Iterator(); *anIter != 0;) {
+         const Standard_Utf32Char aCharThis = *anIter;
+         const Standard_Utf32Char aCharNext = *++anIter;
+         double                   width     = aFont.AdvanceX(aCharThis, aCharNext);

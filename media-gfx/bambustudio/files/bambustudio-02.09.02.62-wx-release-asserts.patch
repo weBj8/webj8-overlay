@@ -1,0 +1,22 @@
+Bambu Studio calls wxEntry directly instead of using wxWidgets' main().
+Match its normal release assertion policy when linked to system wxGTK,
+without changing debug builds or disabling unrelated logging.
+
+--- a/src/slic3r/GUI/GUI_Init.cpp
++++ b/src/slic3r/GUI/GUI_Init.cpp
+@@ -13,6 +13,7 @@
+ 
+ // To show a message box if GUI initialization ends up with an exception thrown.
+ #include <wx/msgdlg.h>
++#include <wx/debug.h>
+ 
+ #include "libslic3r/Log.hpp"
+ #include <boost/nowide/iostream.hpp>
+@@ -27,6 +28,7 @@ namespace GUI {
+ 
+ int GUI_Run(GUI_InitParams &params)
+ {
++    wxDISABLE_ASSERTS_IN_RELEASE_BUILD();
+ #if __APPLE__
+     // On OSX, we use boost::process::spawn() to launch new instances of PrusaSlicer from another PrusaSlicer.
+     // boost::process::spawn() sets SIGCHLD to SIGIGN for the child process, thus if a child PrusaSlicer spawns another
