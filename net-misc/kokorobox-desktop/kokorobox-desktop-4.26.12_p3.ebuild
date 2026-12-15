@@ -7,9 +7,9 @@ inherit desktop xdg
 
 MY_PV="${PV/_p/-}"
 PNPM_PV="11.1.1"
-ELECTRON_PV="44.10.2"
-MIHOMO_PV="1.19.34"
-SERVICE_PV="0.6.16"
+ELECTRON_PV="44.12.1"
+MIHOMO_PV="1.19.35"
+SERVICE_PV="0.6.19"
 
 DESCRIPTION="Mihomo proxy client built from its Electron/React application sources"
 HOMEPAGE="https://github.com/amamiyakokoro/KokoroBox-Desktop"
