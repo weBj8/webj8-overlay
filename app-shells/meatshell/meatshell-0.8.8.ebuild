@@ -18,6 +18,7 @@ CRATES="
 	aead@0.5.2
 	aead@0.6.1
 	aes-gcm@0.11.1
+	aes-kw@0.3.1
 	aes@0.8.4
 	aes@0.9.4
 	ahash@0.7.8
@@ -38,8 +39,12 @@ CRATES="
 	as-raw-xcb-connection@1.0.1
 	ash@0.38.0+1.3.281
 	ashpd@0.11.1
+	asn1-rs-derive@0.6.0
+	asn1-rs-impl@0.2.0
+	asn1-rs@0.7.2
 	async-broadcast@0.7.2
 	async-channel@2.5.0
+	async-dnssd@0.5.1
 	async-executor@1.14.0
 	async-fs@2.2.0
 	async-io@2.6.0
@@ -50,11 +55,14 @@ CRATES="
 	async-signal@0.2.14
 	async-task@4.7.1
 	async-trait@0.1.89
+	atomic-polyfill@1.0.3
 	atomic-waker@1.1.2
 	atspi-common@0.13.0
 	atspi-proxies@0.13.0
 	atspi@0.29.0
 	autocfg@1.5.0
+	aws-lc-rs@1.19.0
+	aws-lc-sys@0.47.0
 	axum-core@0.5.6
 	axum@0.8.9
 	base16ct@1.0.0
@@ -66,8 +74,10 @@ CRATES="
 	bindgen@0.72.1
 	bit-set@0.10.0
 	bit-vec@0.9.1
+	bit_field@0.10.4
 	bitflags@1.3.2
 	bitflags@2.11.1
+	bitvec@1.1.1
 	blake2@0.10.6
 	blake2@0.11.0
 	block-buffer@0.10.4
@@ -105,6 +115,7 @@ CRATES="
 	clang-sys@1.8.1
 	clipboard-win@5.4.1
 	clru@0.6.3
+	cmake@0.1.58
 	cmov@0.5.4
 	codespan-reporting@0.13.1
 	color_quant@1.1.0
@@ -113,6 +124,7 @@ CRATES="
 	const-field-offset-macro@0.2.1
 	const-field-offset@0.2.1
 	const-oid@0.10.3
+	const-oid@0.9.6
 	const-random-macro@0.1.16
 	const-random@0.1.18
 	convert_case@0.10.0
@@ -135,19 +147,26 @@ CRATES="
 	crypto-bigint@0.7.11
 	crypto-common@0.1.7
 	crypto-common@0.2.2
+	crypto-mac@0.11.0
 	crypto-primes@0.7.2
+	cryptoki-sys@0.5.0
+	cryptoki@0.12.1
 	ctor@0.10.1
 	ctr@0.10.1
 	ctutils@0.4.8
 	cursor-icon@1.2.0
 	curve25519-dalek-derive@0.1.1
-	curve25519-dalek@5.0.0-rc.0
+	curve25519-dalek@5.1.0
 	dark-light@1.1.1
 	data-encoding@2.10.0
 	data-url@0.3.2
 	dconf_rs@0.3.0
 	delegate@0.13.5
+	der-parser@10.0.0
+	der@0.7.10
 	der@0.8.3
+	der_derive@0.7.3
+	der_derive@0.8.0
 	deranged@0.5.8
 	derive_more-impl@2.1.1
 	derive_more@2.1.1
@@ -173,12 +192,13 @@ CRATES="
 	drm-sys@0.8.1
 	drm@0.14.1
 	dtor@0.8.1
+	dunce@1.0.5
 	dyn-clone@1.0.20
-	ecdsa@0.17.0-rc.18
-	ed25519-dalek@3.0.0-rc.0
+	ecdsa@0.17.0
+	ed25519-dalek@3.0.0
 	ed25519@3.0.0
 	either@1.15.0
-	elliptic-curve@0.14.0-rc.33
+	elliptic-curve@0.14.3
 	encoding_rs@0.8.35
 	endi@1.1.1
 	enum_dispatch@0.3.13
@@ -203,6 +223,7 @@ CRATES="
 	find-msvc-tools@0.1.9
 	fixed_decimal@0.7.2
 	fixedbitset@0.5.7
+	flagset@0.4.7
 	flate2@1.1.9
 	float-cmp@0.9.0
 	flurry@0.5.2
@@ -220,6 +241,8 @@ CRATES="
 	foreign-types@0.5.0
 	form_urlencoded@1.2.2
 	fs2@0.4.3
+	fs_extra@1.3.0
+	funty@2.0.0
 	futures-channel@0.3.32
 	futures-core@0.3.32
 	futures-executor@0.3.32
@@ -253,11 +276,13 @@ CRATES="
 	group@0.14.0
 	half@2.7.1
 	harfrust@0.12.0
+	hash32@0.2.1
 	hashbrown@0.12.3
 	hashbrown@0.14.5
 	hashbrown@0.15.5
 	hashbrown@0.16.1
 	hashbrown@0.17.0
+	heapless@0.7.17
 	heck@0.5.0
 	hermit-abi@0.3.9
 	hermit-abi@0.5.2
@@ -313,10 +338,28 @@ CRATES="
 	inout@0.2.6
 	input-sys@1.19.0
 	input@0.10.0
-	internal-russh-num-bigint@0.5.0
 	io-kit-sys@0.4.1
 	io-lifetimes@1.0.11
 	ioctl-rs@0.1.6
+	ironrdp-blocking@0.12.0
+	ironrdp-bulk@0.2.0
+	ironrdp-cliprdr-format@0.3.1
+	ironrdp-cliprdr-native@0.9.1
+	ironrdp-cliprdr@0.9.1
+	ironrdp-connector@0.12.0
+	ironrdp-core@0.3.1
+	ironrdp-displaycontrol@0.10.0
+	ironrdp-dvc@0.10.0
+	ironrdp-egfx@0.5.0
+	ironrdp-error@0.2.1
+	ironrdp-graphics@0.11.0
+	ironrdp-pdu@0.11.1
+	ironrdp-rdpdr@0.9.1
+	ironrdp-rdpei@0.3.0
+	ironrdp-session@0.13.0
+	ironrdp-svc@0.10.1
+	iso7816-tlv@0.4.4
+	iso7816@0.1.4
 	itertools@0.13.0
 	itertools@0.15.0
 	itoa@1.0.18
@@ -348,6 +391,7 @@ CRATES="
 	libseat@0.2.4
 	libudev-sys@0.1.4
 	libudev@0.3.0
+	libz-sys@1.1.33
 	linebender_resource_handle@0.1.1
 	linux-raw-sys@0.12.1
 	linux-raw-sys@0.4.15
@@ -364,6 +408,9 @@ CRATES="
 	malloc_buf@0.0.6
 	matchers@0.2.0
 	matchit@0.8.4
+	md-5@0.10.6
+	md-5@0.11.0
+	md4@0.11.0
 	md5@0.7.0
 	md5@0.8.1
 	memchr@2.8.0
@@ -395,7 +442,9 @@ CRATES="
 	ntapi@0.4.3
 	nu-ansi-term@0.50.3
 	num-bigint@0.4.6
+	num-bigint@0.5.1
 	num-conv@0.2.2
+	num-derive@0.5.1
 	num-integer@0.1.46
 	num-traits@0.2.19
 	num_cpus@1.17.0
@@ -429,8 +478,11 @@ CRATES="
 	objc2@0.5.2
 	objc2@0.6.4
 	objc@0.2.7
+	oid@0.2.1
 	once_cell@1.21.4
 	opaque-debug@0.3.1
+	openh264-sys2@0.9.10
+	openh264@0.9.10
 	option-ext@0.2.0
 	orbclient@0.3.53
 	ordered-float@5.5.0
@@ -438,9 +490,9 @@ CRATES="
 	ordered-stream@0.2.0
 	os_pipe@1.2.3
 	owned_ttf_parser@0.25.1
-	p256@0.14.0-rc.10
-	p384@0.14.0-rc.10
-	p521@0.14.0-rc.10
+	p256@0.14.0
+	p384@0.14.0
+	p521@0.14.0
 	pageant@0.2.5
 	parking@2.2.1
 	parking_lot@0.12.5
@@ -461,6 +513,11 @@ CRATES="
 	phf_generator@0.13.1
 	phf_macros@0.13.1
 	phf_shared@0.13.1
+	picky-asn1-der@0.5.8
+	picky-asn1-x509@0.15.6
+	picky-asn1@0.10.2
+	picky-krb@0.12.4
+	picky@7.0.0-rc.26
 	pico-args@0.5.0
 	pin-project-internal@1.1.11
 	pin-project-lite@0.2.17
@@ -468,8 +525,10 @@ CRATES="
 	pin-utils@0.1.0
 	pin-weak@1.1.0
 	piper@0.2.5
+	pkcs1@0.7.5
 	pkcs1@0.8.0-rc.4
 	pkcs5@0.8.1
+	pkcs8@0.10.2
 	pkcs8@0.11.0
 	pkg-config@0.3.33
 	plain@0.2.3
@@ -488,7 +547,7 @@ CRATES="
 	presser@0.3.1
 	prettyplease@0.2.37
 	primefield@0.14.0
-	primeorder@0.14.0-rc.10
+	primeorder@0.14.0
 	proc-macro-crate@3.5.0
 	proc-macro2@1.0.106
 	profiling@1.0.17
@@ -500,6 +559,7 @@ CRATES="
 	quote@1.0.45
 	r-efi@5.3.0
 	r-efi@6.0.0
+	radium@0.7.0
 	rand@0.10.3
 	rand@0.8.6
 	rand@0.9.4
@@ -513,6 +573,7 @@ CRATES="
 	raw-window-metal@1.1.0
 	rayon-core@1.13.0
 	rayon@1.12.0
+	rc2@0.9.0
 	read-fonts@0.37.0
 	read-fonts@0.41.0
 	redox_syscall@0.4.1
@@ -526,7 +587,7 @@ CRATES="
 	regex@1.12.3
 	renderdoc-sys@1.1.0
 	resvg@0.48.1
-	rfc6979@0.5.0
+	rfc6979@0.6.0
 	rfd@0.15.4
 	rgb@0.8.53
 	ring@0.17.14
@@ -536,14 +597,15 @@ CRATES="
 	roxmltree@0.21.1
 	rsa@0.10.0-rc.18
 	rspolib@0.1.2
-	russh-cryptovec@0.61.0
+	russh-cryptovec@0.62.0
 	russh-sftp@2.1.1
 	russh-util@0.52.0
-	russh@0.61.2
+	russh@0.65.1
 	rust-ini@0.18.0
 	rustc-hash@1.1.0
 	rustc-hash@2.1.2
 	rustc_version@0.4.1
+	rusticata-macros@4.1.0
 	rustix@0.38.44
 	rustix@1.1.4
 	rustls-pki-types@1.14.1
@@ -551,6 +613,8 @@ CRATES="
 	rustls@0.23.40
 	rustversion@1.0.22
 	ryu@1.0.23
+	safe_arch@0.7.4
+	safe_arch@1.2.0
 	salsa20@0.11.0
 	same-file@1.0.6
 	schemars@1.2.2
@@ -561,9 +625,11 @@ CRATES="
 	scrypt@0.12.0
 	sctk-adwaita@0.10.1
 	sec1@0.8.1
+	secrecy@0.10.3
 	seize@0.3.3
 	semver@1.0.28
 	serde@1.0.228
+	serde_bytes@0.11.19
 	serde_core@1.0.228
 	serde_derive@1.0.228
 	serde_derive_internals@0.30.0
@@ -582,7 +648,6 @@ CRATES="
 	sha1@0.11.0
 	sha2@0.10.9
 	sha2@0.11.1
-	sha3@0.11.0
 	sha3@0.12.0
 	shake@0.1.0
 	sharded-slab@0.1.7
@@ -614,14 +679,17 @@ CRATES="
 	snafu@0.8.9
 	socket2@0.6.3
 	softbuffer@0.4.8
+	spin@0.9.9
 	spin_on@0.1.1
 	spirv@0.4.0+sdk-1.4.341.0
+	spki@0.7.3
 	spki@0.8.1
 	sponge-cursor@0.1.0
 	sse-stream@0.2.6
-	ssh-cipher@0.3.0-rc.9
-	ssh-encoding@0.3.0-rc.9
-	ssh-key@0.7.0-rc.10
+	ssh-cipher@0.3.0
+	ssh-encoding@0.3.0
+	ssh-key@0.7.0-rc.11
+	sspi@0.23.0
 	stable_deref_trait@1.2.1
 	static_assertions@1.1.0
 	strict-num@0.1.1
@@ -637,6 +705,7 @@ CRATES="
 	sys-locale@0.3.2
 	sysinfo@0.33.1
 	taffy@0.10.1
+	tap@1.0.1
 	tar@0.4.45
 	task-local@0.1.1
 	tempfile@3.27.0
@@ -660,7 +729,10 @@ CRATES="
 	tinystr@0.8.3
 	tinyvec@1.11.0
 	tinyvec_macros@0.1.1
+	tls_codec@0.4.2
+	tls_codec_derive@0.4.2
 	tokio-macros@2.7.0
+	tokio-rustls@0.26.6
 	tokio-socks@0.5.3
 	tokio-stream@0.1.18
 	tokio-util@0.7.18
@@ -708,6 +780,7 @@ CRATES="
 	utf8_iter@1.0.4
 	uuid@1.23.1
 	valuable@0.1.1
+	vcpkg@0.2.15
 	version_check@0.9.5
 	vt100@0.18.1
 	vtable-macro@0.5.0
@@ -747,6 +820,9 @@ CRATES="
 	wgpu-naga-bridge@30.0.1
 	wgpu-types@30.0.1
 	wgpu@30.0.1
+	wide@0.7.33
+	wide@1.7.1
+	widestring@1.2.1
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
@@ -764,6 +840,7 @@ CRATES="
 	windows-interface@0.59.3
 	windows-link@0.2.1
 	windows-numerics@0.3.1
+	windows-registry@0.6.1
 	windows-result@0.1.2
 	windows-result@0.2.0
 	windows-result@0.4.1
@@ -809,6 +886,7 @@ CRATES="
 	winnow@1.0.2
 	winreg@0.10.1
 	winresource@0.1.31
+	winscard@0.4.0
 	wit-bindgen-core@0.51.0
 	wit-bindgen-rust-macro@0.51.0
 	wit-bindgen-rust@0.51.0
@@ -817,11 +895,16 @@ CRATES="
 	wit-component@0.244.0
 	wit-parser@0.244.0
 	wl-clipboard-rs@0.9.3
+	wnaf@0.14.1
 	write-fonts@0.50.0
 	writeable@0.6.3
+	wyz@0.5.1
 	x11-dl@2.21.0
 	x11rb-protocol@0.13.2
 	x11rb@0.13.2
+	x25519-dalek@3.0.0
+	x509-cert@0.2.5
+	x509-cert@0.3.1
 	xattr@1.6.1
 	xcursor@0.3.10
 	xdg-home@1.3.0
@@ -834,6 +917,7 @@ CRATES="
 	yeslogic-fontconfig-sys@6.0.0
 	yoke-derive@0.8.2
 	yoke@0.8.2
+	yuv@0.8.21
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
 	zbus@4.4.0
@@ -849,6 +933,7 @@ CRATES="
 	zerofrom-derive@0.1.7
 	zerofrom@0.1.7
 	zeroize@1.9.1
+	zeroize_derive@1.5.0
 	zerotrie@0.2.4
 	zerovec-derive@0.11.3
 	zerovec@0.11.6
@@ -863,7 +948,7 @@ CRATES="
 	zvariant_utils@3.3.0
 "
 
-RUST_MIN_VER="1.88.0"
+RUST_MIN_VER="1.94.0"
 
 inherit cargo desktop xdg
 
