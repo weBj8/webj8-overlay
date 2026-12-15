@@ -10,12 +10,13 @@
 # Generated from the release Cargo.lock.
 
 CRATES="
-	ab_glyph@0.2.32
+	ab_glyph@0.2.33
 	ab_glyph_rasterizer@0.1.10
-	accesskit@0.24.1
-	accesskit_consumer@0.38.0
-	accesskit_macos@0.26.3
-	accesskit_windows@0.34.0
+	accesskit@0.25.2
+	accesskit_consumer@0.39.2
+	accesskit_macos@0.27.2
+	accesskit_unix@0.24.1
+	accesskit_windows@0.35.2
 	addr2line@0.25.1
 	adler2@2.0.1
 	aead@0.6.1
@@ -41,7 +42,6 @@ CRATES="
 	anyhow@1.0.104
 	ar_archive_writer@0.5.3
 	arbitrary@1.4.2
-	arboard@3.6.1
 	arg_enum_proc_macro@0.3.4
 	arrayref@0.3.9
 	arrayvec@0.7.8
@@ -114,7 +114,6 @@ CRATES="
 	cfg-if@1.0.5
 	cfg_aliases@0.2.2
 	chacha20@0.10.2
-	chrono@0.4.45
 	ciborium-io@0.2.2
 	ciborium-ll@0.2.2
 	ciborium@0.2.2
@@ -136,9 +135,10 @@ CRATES="
 	const-oid@0.10.2
 	const-random-macro@0.1.16
 	const-random@0.1.18
+	constant_time_eq@0.6.2
 	convert_case@0.10.0
 	convert_case@0.11.0
-	cookie@0.18.2
+	cookie@0.18.3
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.0
 	core-foundation@0.9.4
@@ -238,7 +238,6 @@ CRATES="
 	flate2@1.1.10
 	float-cmp@0.9.0
 	float-ord@0.3.2
-	float_next_after@1.0.0
 	flume@0.12.0
 	fnv@1.0.7
 	foldhash@0.1.5
@@ -247,10 +246,11 @@ CRATES="
 	font-types@0.12.5
 	fontconfig-parser@0.5.8
 	fontdb@0.23.0
+	fontdb@0.24.0
 	foreign-types-macros@0.2.4
 	foreign-types-shared@0.3.1
 	foreign-types@0.5.0
-	form_urlencoded@1.2.2
+	form_urlencoded@1.2.3
 	freetype-sys@0.20.1
 	fsevent-sys@4.1.0
 	futures-channel@0.3.34
@@ -279,24 +279,22 @@ CRATES="
 	glow@0.17.0
 	glutin_wgl_sys@0.6.1
 	gpu-allocator@0.28.0
-	gpui-pre-apple@0.3.12
-	gpui-pre-bench-metrics@0.3.12
-	gpui-pre-collections@0.3.12
-	gpui-pre-derive-refineable@0.3.12
-	gpui-pre-http-client@0.3.12
-	gpui-pre-ios@0.3.12
-	gpui-pre-macros@0.3.12
-	gpui-pre-platform@0.3.12
-	gpui-pre-refineable@0.3.12
-	gpui-pre-scheduler@0.3.12
-	gpui-pre-shared-string@0.3.12
-	gpui-pre-sum-tree@0.3.12
-	gpui-pre-util@0.3.12
-	gpui-pre-web@0.3.12
-	gpui-pre-wgpu@0.3.12
-	gpui-pre-ztracing-macro@0.3.12
-	gpui-pre-ztracing@0.3.12
+	gpui-pre-apple@0.3.16
+	gpui-pre-bench-metrics@0.3.16
+	gpui-pre-derive-refineable@0.3.16
+	gpui-pre-http-client@0.3.16
+	gpui-pre-ios@0.3.16
+	gpui-pre-macros@0.3.16
+	gpui-pre-platform@0.3.16
+	gpui-pre-refineable@0.3.16
+	gpui-pre-scheduler@0.3.16
+	gpui-pre-shared-string@0.3.16
+	gpui-pre-sum-tree@0.3.16
+	gpui-pre-util@0.3.16
+	gpui-pre-web@0.3.16
+	gpui-pre-wgpu@0.3.16
 	half@2.7.1
+	harfrust@0.12.0
 	harfrust@0.5.2
 	hash32@0.3.1
 	hashbrown@0.14.5
@@ -319,8 +317,6 @@ CRATES="
 	http@1.5.0
 	httparse@1.10.1
 	hybrid-array@0.4.15
-	iana-time-zone-haiku@0.1.2
-	iana-time-zone@0.1.65
 	icu_collections@2.4.0
 	icu_locale_core@2.4.0
 	icu_locale_fallback@2.4.0
@@ -336,7 +332,7 @@ CRATES="
 	idna_adapter@1.2.2
 	image-webp@0.2.4
 	image@0.25.10
-	imagesize@0.14.0
+	imagesize@0.15.0
 	imap-proto@0.17.0
 	imgref@1.12.3
 	indexmap@2.14.2
@@ -396,11 +392,8 @@ CRATES="
 	loop9@0.1.5
 	lopdf@0.45.0
 	lru@0.18.5
-	lyon@1.0.19
-	lyon_algorithms@1.0.21
 	lyon_geom@1.0.19
 	lyon_path@1.0.19
-	lyon_tessellation@1.0.22
 	mac-notification-sys@0.6.15
 	mach2@0.6.0
 	mail-builder@1.0.0
@@ -429,6 +422,7 @@ CRATES="
 	ndk-sys@0.6.0+11769913
 	ndk@0.9.0
 	new_debug_unreachable@1.0.6
+	nix@0.32.0
 	no_std_io2@0.9.4
 	nom@7.1.3
 	nom@8.0.0
@@ -497,7 +491,7 @@ CRATES="
 	ordered-float@5.5.0
 	ordered-stream@0.2.0
 	os_pipe@1.2.3
-	owned_ttf_parser@0.25.1
+	owned_ttf_parser@0.25.3
 	page_size@0.6.0
 	parking@2.2.1
 	parking_lot@0.12.5
@@ -515,23 +509,26 @@ CRATES="
 	petgraph@0.8.3
 	phf@0.11.3
 	phf@0.13.1
+	phf@0.14.0
 	phf_codegen@0.13.1
 	phf_generator@0.11.3
 	phf_generator@0.13.1
+	phf_generator@0.14.0
 	phf_macros@0.11.3
 	phf_macros@0.13.1
+	phf_macros@0.14.0
 	phf_shared@0.11.3
 	phf_shared@0.13.1
+	phf_shared@0.14.0
 	pico-args@0.5.0
 	pin-project-internal@1.1.13
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	pin-project@1.1.13
 	piper@0.2.5
 	pkg-config@0.3.34
 	plotters-backend@0.3.7
 	plotters-svg@0.3.7
 	plotters@0.3.7
-	png@0.17.16
 	png@0.18.1
 	polling@3.11.0
 	pollster@0.2.5
@@ -605,7 +602,7 @@ CRATES="
 	regex-syntax@0.8.11
 	regex@1.13.1
 	renderdoc-sys@1.1.0
-	resvg@0.46.0
+	resvg@0.49.0
 	rfd@0.17.2
 	rgb@0.8.53
 	ring@0.17.14
@@ -632,7 +629,6 @@ CRATES="
 	rustls@0.23.46
 	rustversion@1.0.23
 	rusty-fork@0.3.1
-	rustybuzz@0.20.1
 	ryu@1.0.23
 	same-file@1.0.6
 	schannel@0.1.30
@@ -649,12 +645,12 @@ CRATES="
 	selectors@0.38.0
 	self_cell@1.3.0
 	semver@1.0.28
-	serde@1.0.229
+	serde@1.0.230
 	serde_bytes@0.11.19
-	serde_core@1.0.229
-	serde_derive@1.0.229
+	serde_core@1.0.230
+	serde_derive@1.0.230
 	serde_derive_internals@0.30.0
-	serde_json@1.0.151
+	serde_json@1.0.157
 	serde_repr@0.1.21
 	serde_spanned@0.6.9
 	serde_spanned@1.1.1
@@ -709,7 +705,7 @@ CRATES="
 	sys-locale@0.3.2
 	sysinfo@0.31.4
 	system-fonts@0.1.2
-	taffy@0.15.1
+	taffy@0.16.1
 	tao-core-video-sys@0.2.0
 	tao-macros@0.1.4
 	tauri-winrt-notification@0.8.1
@@ -725,8 +721,8 @@ CRATES="
 	time-macros@0.2.32
 	time@0.3.55
 	tiny-keccak@2.0.2
-	tiny-skia-path@0.11.4
-	tiny-skia@0.11.4
+	tiny-skia-path@0.12.0
+	tiny-skia@0.12.0
 	tinystr@0.8.5
 	tinytemplate@1.2.1
 	tinyvec@1.13.3
@@ -747,14 +743,13 @@ CRATES="
 	tracing@0.1.44
 	tree_magic_mini@3.2.2
 	ttf-parser@0.25.1
+	typed-path@0.13.0
 	typenum@1.20.1
 	ucd-trie@0.1.7
 	uds_windows@1.2.1
 	unarray@0.1.4
 	unicase@2.10.0
-	unicode-bidi-mirroring@0.4.0
 	unicode-bidi@0.3.18
-	unicode-ccc@0.4.0
 	unicode-ident@1.0.26
 	unicode-linebreak@0.1.5
 	unicode-normalization@0.1.25
@@ -767,8 +762,8 @@ CRATES="
 	untrusted@0.9.0
 	ureq-proto@0.6.4
 	ureq@3.4.2
-	url@2.5.8
-	usvg@0.46.0
+	url@2.5.9
+	usvg@0.49.0
 	utf8-zero@0.8.1
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
@@ -904,7 +899,6 @@ CRATES="
 	x509-parser@0.18.1
 	xcb@1.7.1
 	xcursor@0.3.11
-	xim-ctext@0.3.0
 	xim-parser@0.2.2
 	xkbcommon@0.8.0
 	xkeysym@0.2.1
@@ -935,6 +929,7 @@ CRATES="
 	zerotrie@0.2.5
 	zerovec-derive@0.11.7
 	zerovec@0.11.9
+	zip@9.8.2
 	zlib-rs@0.6.8
 	zmij@1.0.23
 	zune-core@0.5.3
@@ -946,35 +941,40 @@ CRATES="
 "
 
 declare -gA GIT_CRATES=(
-	[ely-account]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-account'
-	[ely-agent]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-agent'
-	[ely-calendar]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-calendar'
-	[ely-canvas]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-canvas'
-	[ely-charts]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-charts'
-	[ely-chat]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-chat'
-	[ely-collab]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-collab'
-	[ely-core]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-core'
-	[ely-dashboard]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-dashboard'
-	[ely-debug]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-debug'
-	[ely-desktop]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-desktop'
-	[ely-devtools]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-devtools'
-	[ely-documents]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-documents'
-	[ely-editor]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-editor'
-	[ely-files]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-files'
-	[ely-finance]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-finance'
-	[ely-generative]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-generative'
-	[ely-git]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-git'
-	[ely-gpui-component]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%'
-	[ely-interaction]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-interaction'
-	[ely-mail]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-mail'
-	[ely-maps]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-maps'
-	[ely-media]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-media'
-	[ely-messaging]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-messaging'
-	[ely-misc]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-misc'
-	[ely-onboarding]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-onboarding'
-	[ely-project]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-project'
-	[ely-rendering]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-rendering'
-	[ely-settings]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-settings'
-	[ely-terminal]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-terminal'
-	[ely-tooling]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;3a7f960b457b6c0d155264a97923f1e85062ad03;Ely-GPUI-Components-%commit%/crates/ely-tooling'
+	[ely-account]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-account'
+	[ely-agent]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-agent'
+	[ely-calendar]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-calendar'
+	[ely-canvas]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-canvas'
+	[ely-charts]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-charts'
+	[ely-chat]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-chat'
+	[ely-collab]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-collab'
+	[ely-core]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-core'
+	[ely-dashboard]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-dashboard'
+	[ely-debug]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-debug'
+	[ely-desktop]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-desktop'
+	[ely-devtools]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-devtools'
+	[ely-documents]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-documents'
+	[ely-editor]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-editor'
+	[ely-files]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-files'
+	[ely-finance]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-finance'
+	[ely-generative]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-generative'
+	[ely-git]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-git'
+	[ely-gpui-component]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%'
+	[ely-interaction]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-interaction'
+	[ely-mail]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-mail'
+	[ely-maps]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-maps'
+	[ely-media]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-media'
+	[ely-messaging]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-messaging'
+	[ely-misc]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-misc'
+	[ely-onboarding]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-onboarding'
+	[ely-project]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-project'
+	[ely-rendering]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-rendering'
+	[ely-settings]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-settings'
+	[ely-terminal]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-terminal'
+	[ely-tooling]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;fa6d58d6c6aa6249d809d76f600ac1fe965ac0a3;Ely-GPUI-Components-%commit%/crates/ely-tooling'
+	[gpui-pre]='https://github.com/ELY-Open-Source/ely-gpui-pre;574a5d65c2af810fa252034a404efd0c366e7c22;ely-gpui-pre-%commit%/gpui-pre'
+	[gpui-pre-d3d11]='https://github.com/ELY-Open-Source/ely-gpui-pre;574a5d65c2af810fa252034a404efd0c366e7c22;ely-gpui-pre-%commit%/gpui-pre-d3d11'
+	[gpui-pre-linux]='https://github.com/ELY-Open-Source/ely-gpui-pre;574a5d65c2af810fa252034a404efd0c366e7c22;ely-gpui-pre-%commit%/gpui-pre-linux'
+	[gpui-pre-macos]='https://github.com/ELY-Open-Source/ely-gpui-pre;574a5d65c2af810fa252034a404efd0c366e7c22;ely-gpui-pre-%commit%/gpui-pre-macos'
+	[gpui-pre-windows]='https://github.com/ELY-Open-Source/ely-gpui-pre;574a5d65c2af810fa252034a404efd0c366e7c22;ely-gpui-pre-%commit%/gpui-pre-windows'
 )

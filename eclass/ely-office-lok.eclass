@@ -209,6 +209,7 @@ ely-office-lok_src_install() {
 			patchelf --set-rpath '$ORIGIN' "${lib}" || die
 		fi
 	done < <(find instdir -type f -print0)
+	bash "${office}/scripts/kernel-id.sh" instdir instdir/program/ely-kernel-id || die
 	dodir "/usr/libexec/${PN}-${PV}"
 	cp -a instdir/. "${ED}/usr/libexec/${PN}-${PV}/" || die
 	dodoc COPYING COPYING.LGPL COPYING.MPL

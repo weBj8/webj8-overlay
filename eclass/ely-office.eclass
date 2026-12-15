@@ -14,7 +14,7 @@ case ${EAPI} in
 	*) die "Unsupported EAPI ${EAPI}" ;;
 esac
 
-RUST_MIN_VER="1.98.1"
+RUST_MIN_VER="1.100.0"
 if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/ELY-Open-Source/ElyOffice.git"
@@ -64,7 +64,7 @@ case ${PN} in
 	ely-pdf|ely-mark)
 		LICENSE+=" AGPL-3 Apache-2.0 BSD BSD-2 GPL-2 IJG ZLIB"
 		if [[ ${PV} != 9999 ]]; then
-			SRC_URI+=" https://github.com/ELY-Open-Source/ElyOffice/releases/download/v${PV}/ElyOffice-${PV}-b8b230d66d79-upstream-source.tar.gz"
+			SRC_URI+=" https://github.com/ELY-Open-Source/ElyOffice/releases/download/v${PV}/ElyOffice-${PV}-59172feda8b8-upstream-source.tar.gz"
 		fi
 		;;
 esac
@@ -106,9 +106,12 @@ ely-office_src_unpack() {
 ely-office_src_prepare() {
 	default
 	if [[ ${PV} != 9999 ]]; then
-		local uri rev dir
-		IFS=";" read -r uri rev dir <<< "${GIT_CRATES[ely-gpui-component]}"
-		sed -i "s|git = \"${uri}\", rev = \"${rev}\"|path = \"${WORKDIR}/${dir//%commit%/${rev}}\"|" Cargo.toml || die
+		local crate uri rev dir
+		for crate in "${!GIT_CRATES[@]}"; do
+			IFS=";" read -r uri rev dir <<< "${GIT_CRATES[${crate}]}"
+			sed -i "/^${crate}[[:space:]]*=/s|git = \"${uri}\\(\\.git\\)\\?\", rev = \"${rev}\"|path = \"${WORKDIR}/${dir//%commit%/${rev}}\"|" \
+				Cargo.toml || die
+		done
 		cargo_update_crates
 	fi
 	case ${PN} in
