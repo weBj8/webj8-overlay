@@ -6,7 +6,7 @@ EAPI=8
 inherit desktop wrapper xdg
 
 MY_PN="BambuStudio"
-MY_TIMESTAMP="20261124164959"
+MY_TIMESTAMP="20261208142859"
 
 DESCRIPTION="PC Software for BambuLab's 3D printers (binary AppImage)"
 HOMEPAGE="https://bambulab.com/en/download/studio
@@ -14,7 +14,7 @@ HOMEPAGE="https://bambulab.com/en/download/studio
 
 SRC_URI="
 	amd64? (
-		https://github.com/bambulab/${MY_PN}/releases/download/v${PV}/${MY_PN}_ubu24-v${PV}-${MY_TIMESTAMP}.AppImage
+		https://github.com/bambulab/${MY_PN}/releases/download/v${PV}/${MY_PN}_ubuntu24.04-v${PV}-${MY_TIMESTAMP}.AppImage
 			-> ${P}.AppImage
 	)
 "
