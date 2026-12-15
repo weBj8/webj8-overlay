@@ -1,0 +1,14 @@
+Include <fontconfig/fcfreetype.h> for FcFreeTypeQuery on newer fontconfig.
+
+diff --git a/fushi/linux/runner/floating_lyric_window.cc b/fushi/linux/runner/floating_lyric_window.cc
+index 0c5564cb..41466ca1 100644
+--- a/fushi/linux/runner/floating_lyric_window.cc
++++ b/fushi/linux/runner/floating_lyric_window.cc
+@@ -2,6 +2,7 @@
+ 
+ #include <dlfcn.h>
+ #include <fontconfig/fontconfig.h>
++#include <fontconfig/fcfreetype.h>
+ 
+ #ifdef GDK_WINDOWING_X11
+ #include <gdk/gdkx.h>

@@ -1,0 +1,28 @@
+Disable upstream update checks in Gentoo builds; updates are managed by Portage.
+
+diff --git a/fushi/lib/src/utils/misc/platform_updater.dart b/fushi/lib/src/utils/misc/platform_updater.dart
+index 38404c2f..d8019591 100644
+--- a/fushi/lib/src/utils/misc/platform_updater.dart
++++ b/fushi/lib/src/utils/misc/platform_updater.dart
+@@ -249,7 +249,7 @@ List<String> synthesizeStableAssetNames(String version) {
+ }
+ 
+ /// 所有平台都至少支持「检查更新 → 打开发布页」。
+-bool platformSupportsUpdateCheck() => true;
++bool platformSupportsUpdateCheck() => false;
+ 
+ PlatformUpdater updaterForCurrentPlatform() {
+   if (Platform.isAndroid) return AndroidUpdater();
+diff --git a/fushi/lib/src/utils/misc/update_checker_release.dart b/fushi/lib/src/utils/misc/update_checker_release.dart
+index 5bd5628a..1fe645c6 100644
+--- a/fushi/lib/src/utils/misc/update_checker_release.dart
++++ b/fushi/lib/src/utils/misc/update_checker_release.dart
+@@ -125,7 +125,7 @@ class UpdateChecker {
+   /// 而 `neverRemind` 是调用时刻已捕获的参数。集成测试与 app 同 isolate，测试在
+   /// `app.main()` 之前置位本旗标即可确定性排除整轮检查。生产路径永不置位。
+   @visibleForTesting
+-  static bool disableAutoCheckForTesting = false;
++  static bool disableAutoCheckForTesting = true;
+ 
+   /// 调度一轮更新检查（post-frame 单次触发）。
+   ///

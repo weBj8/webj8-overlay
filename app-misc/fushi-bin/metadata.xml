@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Stllok</name>
+		<email>osustllok@gmail.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Fushi is an open-source immersion language-learning suite built with Flutter,
+		featuring an EPUB reader, video subtitle lookup, audiobook sync, and one-tap
+		Anki mining. This package installs the prebuilt Linux x64 release bundle.
+	</longdescription>
+	<use>
+		<flag name="lookup-card">Install the WebKitGTK-based global lookup card helper (fushi_lookup_card)</flag>
+		<flag name="webview">Install the WPE WebKit backend for in-app web views</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">hajisensai/Fushi</remote-id>
+		<bugs-to>https://github.com/hajisensai/Fushi/issues</bugs-to>
+	</upstream>
+</pkgmetadata>

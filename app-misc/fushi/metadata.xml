@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Stllok</name>
+		<email>osustllok@gmail.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Fushi is an open-source immersion language-learning suite built with Flutter,
+		featuring an EPUB reader, video subtitle lookup, audiobook sync, and one-tap
+		Anki mining. This package builds the Linux desktop application and its native
+		libraries from source, linking against system libraries where possible and
+		disabling upstream update checks.
+	</longdescription>
+	<use>
+		<flag name="anki-sync">Build the fushi-anki-sync helper binary using Anki rslib</flag>
+		<flag name="lookup-card">Build the WebKitGTK-based global lookup card helper (fushi_lookup_card)</flag>
+		<flag name="mihon">Build the Mihon manga extension bridge runtime</flag>
+		<flag name="torrent">Build the embedded libtorrent FFI library against system net-libs/libtorrent-rasterbar</flag>
+		<flag name="webview">Build the WPE WebKit backend for in-app web views</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">hajisensai/Fushi</remote-id>
+		<bugs-to>https://github.com/hajisensai/Fushi/issues</bugs-to>
+	</upstream>
+</pkgmetadata>

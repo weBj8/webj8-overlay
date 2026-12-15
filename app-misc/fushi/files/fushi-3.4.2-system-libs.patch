@@ -1,0 +1,101 @@
+Use system zstd, libdeflate, and utf8proc in fushidicts, and allow disabling
+optional lookup-card and WPE webview backends deterministically.
+
+diff --git a/fushi/linux/CMakeLists.txt b/fushi/linux/CMakeLists.txt
+index 5aec2608..095ccde6 100644
+--- a/fushi/linux/CMakeLists.txt
++++ b/fushi/linux/CMakeLists.txt
+@@ -86,13 +86,15 @@ add_subdirectory("${FUSHIDICTS_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/fushidicts")
+ # Its own process: WebKitGTK cannot share one with the WPE WebKit the in-app web
+ # views use. Optional like WPE: without these libraries there is simply no
+ # app-external lookup card (Dart checks that the helper exists).
+-pkg_check_modules(LOOKUP_CARD QUIET IMPORTED_TARGET
+-  webkit2gtk-4.1 json-glib-1.0 x11 xi)
+-if(LOOKUP_CARD_FOUND)
+-  add_subdirectory("lookup_card")
+-else()
+-  message(WARNING "fushi_lookup_card not built: needs webkit2gtk-4.1, "
+-    "json-glib-1.0, x11 and xi (no app-external lookup card)")
++if(NOT DEFINED ENV{FUSHI_DISABLE_LOOKUP_CARD})
++  pkg_check_modules(LOOKUP_CARD QUIET IMPORTED_TARGET
++    webkit2gtk-4.1 json-glib-1.0 x11 xi)
++  if(LOOKUP_CARD_FOUND)
++    add_subdirectory("lookup_card")
++  else()
++    message(WARNING "fushi_lookup_card not built: needs webkit2gtk-4.1, "
++      "json-glib-1.0, x11 and xi (no app-external lookup card)")
++  endif()
+ endif()
+ 
+ 
+diff --git a/native/fushidicts/CMakeLists.txt b/native/fushidicts/CMakeLists.txt
+index e7be45ef..34868e7e 100644
+--- a/native/fushidicts/CMakeLists.txt
++++ b/native/fushidicts/CMakeLists.txt
+@@ -51,25 +51,13 @@ if(WIN32)
+   set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS OFF)
+ endif()
+ 
+-set(ZSTD_BUILD_PROGRAMS OFF CACHE BOOL "")
+-set(ZSTD_BUILD_TESTS OFF CACHE BOOL "")
+-set(ZSTD_BUILD_SHARED OFF CACHE BOOL "")
+-set(ZSTD_BUILD_STATIC ON CACHE BOOL "")
+-
+-set(LIBDEFLATE_BUILD_SHARED_LIB OFF CACHE BOOL "")
+-set(LIBDEFLATE_BUILD_GZIP OFF CACHE BOOL "")
+-
+-# utf8proc: vendored static (commit 26dbf597, v2.11.3) for NFKC normalization in
+-# text_processor. Suppress its install rules so they don't pollute our tree; it
+-# builds static (BUILD_SHARED_LIBS unset here) and defines UTF8PROC_STATIC PUBLIC
+-# itself, so consumers link against the static archive without DLL import attrs.
+-set(UTF8PROC_INSTALL OFF CACHE BOOL "")
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(SYSTEM_ZSTD REQUIRED IMPORTED_TARGET libzstd)
++pkg_check_modules(SYSTEM_LIBDEFLATE REQUIRED IMPORTED_TARGET libdeflate)
++pkg_check_modules(SYSTEM_UTF8PROC REQUIRED IMPORTED_TARGET libutf8proc)
+ 
+ add_subdirectory(fushidicts_external/glaze EXCLUDE_FROM_ALL)
+-add_subdirectory(fushidicts_external/zstd EXCLUDE_FROM_ALL)
+ add_subdirectory(fushidicts_external/unordered_dense EXCLUDE_FROM_ALL)
+-add_subdirectory(fushidicts_external/libdeflate EXCLUDE_FROM_ALL)
+-add_subdirectory(fushidicts_external/utf8proc EXCLUDE_FROM_ALL)
+ 
+ add_library(fushidicts STATIC
+     fushidicts_src/hash/hash.cpp
+@@ -117,10 +105,10 @@ endif()
+ 
+ target_link_libraries(fushidicts PRIVATE
+     glaze::glaze
+-    libzstd_static
+-    libdeflate_static
++    PkgConfig::SYSTEM_ZSTD
++    PkgConfig::SYSTEM_LIBDEFLATE
+     unordered_dense
+-    utf8proc::utf8proc
++    PkgConfig::SYSTEM_UTF8PROC
+     ${FUSHIDICTS_PLATFORM_LIBS}
+ )
+ 
+@@ -148,7 +136,7 @@ target_link_libraries(fushidicts_ffi PRIVATE
+     fushidicts
+     # fushidicts_zstd_decompress_file（Anki 备份的 collection.anki21b）直接调
+     # zstd 流式 API；fushidicts 对它是 PRIVATE 链接，头文件路径不会传过来。
+-    libzstd_static
++    PkgConfig::SYSTEM_ZSTD
+     ${FUSHIDICTS_PLATFORM_LIBS}
+ )
+ 
+diff --git a/packages/flutter_inappwebview_linux/linux/CMakeLists.txt b/packages/flutter_inappwebview_linux/linux/CMakeLists.txt
+index 5545b38b..f011124a 100644
+--- a/packages/flutter_inappwebview_linux/linux/CMakeLists.txt
++++ b/packages/flutter_inappwebview_linux/linux/CMakeLists.txt
+@@ -43,6 +43,9 @@ pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
+ # web views instead of failing to configure / failing to start. See
+ # fushi_wpe_loader.cc for why the implementation is dlopen()ed.
+ set(FUSHI_WPE_AVAILABLE ON)
++if(DEFINED ENV{FUSHI_DISABLE_WPE})
++  set(FUSHI_WPE_AVAILABLE OFF)
++endif()
+ pkg_check_modules(EPOXY QUIET IMPORTED_TARGET epoxy)
+ if(NOT EPOXY_FOUND)
+   set(FUSHI_WPE_AVAILABLE OFF)
