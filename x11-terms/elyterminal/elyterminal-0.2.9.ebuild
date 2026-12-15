@@ -6,12 +6,12 @@ EAPI=8
 CRATES="
 	ab_glyph@0.2.32
 	ab_glyph_rasterizer@0.1.10
-	accesskit@0.24.1
-	accesskit_atspi_common@0.19.1
-	accesskit_consumer@0.38.0
-	accesskit_macos@0.26.3
-	accesskit_unix@0.22.1
-	accesskit_windows@0.34.0
+	accesskit@0.25.2
+	accesskit_atspi_common@0.21.1
+	accesskit_consumer@0.39.2
+	accesskit_macos@0.27.2
+	accesskit_unix@0.24.1
+	accesskit_windows@0.35.2
 	addr2line@0.25.1
 	adler2@2.0.1
 	aes@0.8.4
@@ -38,7 +38,6 @@ CRATES="
 	ashpd@0.13.13
 	async-broadcast@0.7.2
 	async-channel@2.5.0
-	async-compression@0.4.50
 	async-executor@1.14.0
 	async-fs@2.2.0
 	async-io@2.6.0
@@ -50,7 +49,6 @@ CRATES="
 	async-task@4.7.1
 	async-trait@0.1.92
 	atomic-waker@1.1.2
-	atomic@0.5.3
 	atspi-common@0.13.0
 	atspi-proxies@0.13.0
 	atspi@0.29.0
@@ -62,9 +60,9 @@ CRATES="
 	barcoders@2.0.0
 	base64-simd@0.8.0
 	base64@0.22.1
-	bindgen@0.72.1
+	base64@0.23.1
+	bit-set@0.10.0
 	bit-set@0.8.0
-	bit-set@0.9.1
 	bit-vec@0.8.0
 	bit-vec@0.9.1
 	bit_field@0.10.3
@@ -86,48 +84,37 @@ CRATES="
 	byteorder-lite@0.1.0
 	byteorder@1.5.0
 	bytes@1.12.1
-	bzip2@0.6.1
 	calloop-wayland-source@0.4.1
 	calloop@0.14.5
 	cbc@0.1.2
 	cbindgen@0.28.0
 	cc@1.8.0
 	cesu8@1.1.0
-	cexpr@0.6.0
 	cfg-if@1.0.5
 	cfg_aliases@0.2.2
-	cgl@0.3.2
-	chrono@0.4.45
 	cipher@0.4.4
-	clang-sys@1.9.1
 	cocoa-foundation@0.1.2
-	cocoa-foundation@0.2.1
 	cocoa@0.25.0
-	cocoa@0.26.1
 	codespan-reporting@0.13.1
 	color_quant@1.1.0
 	colorchoice@1.0.5
 	combine@4.6.8
-	compression-codecs@0.4.45
-	compression-core@0.4.33
 	concurrent-queue@2.5.0
 	console_error_panic_hook@0.1.7
 	const-oid@0.10.2
 	const-random-macro@0.1.16
 	const-random@0.1.18
 	convert_case@0.10.0
-	cookie@0.18.2
+	cookie@0.18.3
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
 	core-foundation@0.9.4
 	core-graphics-helmer-fork@0.24.0
 	core-graphics-types@0.1.3
 	core-graphics-types@0.2.0
-	core-graphics2@0.5.2
 	core-graphics@0.23.2
 	core-graphics@0.24.0
 	core-text@21.0.0
-	core-video@0.5.2
 	core_maths@0.1.1
 	cosmic-text@0.19.0
 	cpufeatures@0.2.17
@@ -136,7 +123,6 @@ CRATES="
 	crossbeam-channel@0.5.17
 	crossbeam-deque@0.8.8
 	crossbeam-epoch@0.9.21
-	crossbeam-queue@0.3.14
 	crossbeam-utils@0.8.23
 	crunchy@0.2.4
 	crypto-common@0.1.7
@@ -175,6 +161,7 @@ CRATES="
 	embed-resource@3.0.12
 	emojis@0.9.0
 	endi@1.1.1
+	entities@1.0.1
 	enumflags2@0.7.12
 	enumflags2_derive@0.7.12
 	enumn@0.1.14
@@ -183,7 +170,6 @@ CRATES="
 	equator-macro@0.4.2
 	equator@0.4.2
 	equivalent@1.0.3
-	erased-serde@0.4.10
 	errno@0.3.14
 	etagere@0.2.15
 	euclid@0.22.14
@@ -196,25 +182,22 @@ CRATES="
 	fdeflate@0.3.7
 	filedescriptor@0.8.3
 	find-msvc-tools@0.1.14
-	fixedbitset@0.5.7
 	flate2@1.1.10
 	float-cmp@0.9.0
 	float-ord@0.3.2
-	float_next_after@1.0.0
 	flume@0.12.0
-	foldhash@0.1.5
 	foldhash@0.2.0
 	font-types@0.11.3
 	font-types@0.12.6
 	fontconfig-parser@0.5.8
 	fontdb@0.23.0
+	fontdb@0.24.0
 	foreign-types-macros@0.2.4
 	foreign-types-shared@0.3.1
 	foreign-types@0.5.0
 	form_urlencoded@1.2.2
 	freetype-sys@0.20.1
 	futures-channel@0.3.34
-	futures-concurrency@7.7.1
 	futures-core@0.3.34
 	futures-executor@0.3.34
 	futures-io@0.3.34
@@ -235,36 +218,27 @@ CRATES="
 	gif@0.14.2
 	gimli@0.32.3
 	gl_generator@0.14.0
-	glob@0.3.4
 	glow@0.17.0
 	glutin_wgl_sys@0.6.1
 	gpu-allocator@0.28.0
-	gpu-descriptor-types@0.2.0
-	gpu-descriptor@0.3.2
-	gpui-pre-apple@0.3.8
-	gpui-pre-collections@0.3.8
-	gpui-pre-derive-refineable@0.3.8
-	gpui-pre-http-client@0.3.8
-	gpui-pre-macros@0.3.8
-	gpui-pre-perf@0.3.8
-	gpui-pre-platform@0.3.8
-	gpui-pre-refineable@0.3.8
-	gpui-pre-scheduler@0.3.8
-	gpui-pre-shared-string@0.3.8
-	gpui-pre-sum-tree@0.3.8
-	gpui-pre-util-macros@0.3.8
-	gpui-pre-util@0.3.8
-	gpui-pre-web@0.3.8
-	gpui-pre-wgpu@0.3.8
-	gpui-pre-zlog@0.3.8
-	gpui-pre-ztracing-macro@0.3.8
-	gpui-pre-ztracing@0.3.8
-	gpui-pre@0.3.8
+	gpui-pre-apple@0.3.16
+	gpui-pre-derive-refineable@0.3.16
+	gpui-pre-http-client@0.3.16
+	gpui-pre-ios@0.3.16
+	gpui-pre-macros@0.3.16
+	gpui-pre-platform@0.3.16
+	gpui-pre-refineable@0.3.16
+	gpui-pre-scheduler@0.3.16
+	gpui-pre-shared-string@0.3.16
+	gpui-pre-sum-tree@0.3.16
+	gpui-pre-util@0.3.16
+	gpui-pre-web@0.3.16
+	gpui-pre-wgpu@0.3.16
 	half@2.7.1
+	harfrust@0.12.0
 	harfrust@0.5.2
 	hash32@0.3.1
 	hashbrown@0.14.5
-	hashbrown@0.15.5
 	hashbrown@0.16.1
 	hashbrown@0.17.1
 	heapless@0.9.3
@@ -272,7 +246,6 @@ CRATES="
 	heck@0.5.0
 	hermit-abi@0.5.3
 	hex@0.4.3
-	hexf-parse@0.2.1
 	hkdf@0.12.4
 	hmac@0.12.1
 	home@0.5.12
@@ -280,34 +253,35 @@ CRATES="
 	http-body@1.1.0
 	http@1.5.0
 	hybrid-array@0.4.15
-	iana-time-zone-haiku@0.1.2
-	iana-time-zone@0.1.65
-	icu_collections@2.3.0
-	icu_locale_core@2.3.0
-	icu_normalizer@2.3.0
-	icu_normalizer_data@2.3.0
-	icu_properties@2.3.0
-	icu_properties_data@2.3.0
-	icu_provider@2.3.1
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_locale_fallback@2.4.0
+	icu_locale_fallback_data@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
+	icu_segmenter@2.4.0
+	icu_segmenter_data@2.4.0
 	idna@1.1.0
 	idna_adapter@1.2.2
 	image-webp@0.2.4
 	image@0.25.10
-	imagesize@0.14.0
+	imagesize@0.15.0
 	imgref@1.12.3
 	indexmap@2.14.2
+	inotify-sys@0.1.8
+	inotify@0.11.5
 	inout@0.1.4
 	interpolate_name@0.2.4
 	inventory@0.3.25
-	io-surface@0.16.1
 	is-docker@0.2.0
 	is-wsl@0.4.0
 	is_terminal_polyfill@1.70.2
 	iso_country@0.1.4
 	iso_currency@0.7.1
 	isocountry@0.3.2
-	isolang@2.4.0
-	itertools@0.13.0
 	itertools@0.14.0
 	itoa@1.0.18
 	jiff-core@0.1.1
@@ -324,12 +298,11 @@ CRATES="
 	json5@1.3.2
 	khronos-egl@6.0.0
 	khronos_api@3.1.0
+	kqueue-sys@1.1.2
+	kqueue@1.2.1
 	kurbo@0.13.1
 	lazy_static@1.5.1
-	leak@0.1.2
-	leaky-cow@0.1.1
 	lebe@0.5.3
-	libbz2-rs-sys@0.2.5
 	libc@0.2.190
 	libfuzzer-sys@0.4.13
 	libloading@0.8.9
@@ -345,15 +318,11 @@ CRATES="
 	log@0.4.34
 	loop9@0.1.5
 	lru@0.18.5
-	lyon@1.0.19
-	lyon_algorithms@1.0.21
 	lyon_geom@1.0.19
 	lyon_path@1.0.19
-	lyon_tessellation@1.0.22
 	mac-notification-sys@0.6.15
-	mach2@0.5.0
+	mach2@0.6.0
 	malloc_buf@0.0.6
-	markdown@1.0.0
 	markup5ever@0.39.0
 	maybe-rayon@0.1.1
 	md-5@0.10.6
@@ -361,25 +330,25 @@ CRATES="
 	memmap2@0.9.11
 	memoffset@0.9.1
 	mermaid-rs-renderer@0.3.1
-	metal@0.33.0
 	mime@0.3.17
 	mime_guess@2.0.5
-	minimal-lexical@0.2.1
 	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
+	mio@1.2.5
 	miow@0.6.1
 	moxcms@0.8.1
-	naga@29.0.4
+	naga-types@30.0.2
+	naga@30.0.2
 	ndk-sys@0.6.0+11769913
 	ndk@0.9.0
 	new_debug_unreachable@1.0.6
 	no_std_io2@0.9.4
-	nom@7.1.3
 	nom@8.0.0
 	noop_proc_macro@0.3.0
 	notify-rust@4.18.2
+	notify-types@2.3.1
+	notify@8.2.2
 	ntapi@0.4.3
-	nu-ansi-term@0.50.3
 	num-bigint-dig@0.9.1
 	num-bigint@0.4.8
 	num-complex@0.4.6
@@ -397,14 +366,12 @@ CRATES="
 	objc-sys@0.3.5
 	objc2-app-kit@0.2.2
 	objc2-app-kit@0.3.2
-	objc2-core-audio-types@0.3.2
-	objc2-core-audio@0.3.2
 	objc2-core-data@0.2.2
 	objc2-core-foundation@0.3.2
 	objc2-core-graphics@0.3.2
 	objc2-core-image@0.2.2
-	objc2-core-location@0.3.2
-	objc2-core-media@0.3.2
+	objc2-core-services@0.3.2
+	objc2-core-text@0.3.2
 	objc2-core-video@0.3.2
 	objc2-encode@4.1.0
 	objc2-exception-helper@0.1.1
@@ -416,8 +383,9 @@ CRATES="
 	objc2-metal@0.3.2
 	objc2-quartz-core@0.2.2
 	objc2-quartz-core@0.3.2
-	objc2-screen-capture-kit@0.3.2
+	objc2-security@0.3.2
 	objc2-ui-kit@0.3.2
+	objc2-uniform-type-identifiers@0.3.2
 	objc2-user-notifications@0.3.2
 	objc2-web-kit@0.3.2
 	objc2@0.5.3
@@ -447,34 +415,34 @@ CRATES="
 	percent-encoding@2.3.2
 	phf@0.11.3
 	phf@0.13.1
+	phf@0.14.0
 	phf_codegen@0.13.1
 	phf_generator@0.11.3
 	phf_generator@0.13.1
+	phf_generator@0.14.0
 	phf_macros@0.11.3
 	phf_macros@0.13.1
+	phf_macros@0.14.0
 	phf_shared@0.11.3
 	phf_shared@0.13.1
+	phf_shared@0.14.0
 	pico-args@0.5.0
 	pin-project-internal@1.1.13
 	pin-project-lite@0.2.17
 	pin-project@1.1.13
 	piper@0.2.5
 	pkg-config@0.3.34
-	png@0.17.16
 	png@0.18.1
 	polling@3.11.0
-	pollster@0.2.5
 	pollster@0.4.0
 	polycool@0.4.0
 	portable-atomic-util@0.2.8
 	portable-atomic@1.15.0
-	postage@0.5.0
 	potential_utf@0.1.6
 	powerfmt@0.2.1
 	ppv-lite86@0.2.21
 	precomputed-hash@0.1.1
 	presser@0.3.1
-	prettyplease@0.2.37
 	proc-macro-crate@3.5.0
 	proc-macro2@1.0.107
 	profiling-procmacros@1.0.18
@@ -491,6 +459,7 @@ CRATES="
 	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
+	ra-ap-rustc_lexer@0.145.0
 	rand@0.8.8
 	rand@0.9.5
 	rand_chacha@0.3.1
@@ -528,7 +497,7 @@ CRATES="
 	regex-syntax@0.8.11
 	regex@1.13.1
 	renderdoc-sys@1.1.0
-	resvg@0.46.0
+	resvg@0.49.0
 	rgb@0.8.53
 	roxmltree@0.20.0
 	roxmltree@0.21.1
@@ -543,7 +512,6 @@ CRATES="
 	rustix-openpty@0.2.0
 	rustix@1.1.5
 	rustversion@1.0.23
-	rustybuzz@0.20.1
 	ryu@1.0.23
 	same-file@1.0.6
 	schemars@1.2.3
@@ -561,7 +529,6 @@ CRATES="
 	serde_core@1.0.229
 	serde_derive@1.0.229
 	serde_derive_internals@0.30.0
-	serde_fmt@1.1.0
 	serde_json@1.0.154
 	serde_path_to_error@0.1.20
 	serde_repr@0.1.21
@@ -572,7 +539,6 @@ CRATES="
 	sha1_smol@1.0.1
 	sha2@0.10.9
 	sha2@0.11.1
-	sharded-slab@0.1.7
 	shlex@1.3.0
 	shlex@2.0.1
 	signal-hook-registry@1.4.8
@@ -600,19 +566,9 @@ CRATES="
 	strict-num@0.1.1
 	string_cache@0.9.0
 	string_cache_codegen@0.6.1
-	strum@0.27.2
 	strum@0.28.0
-	strum_macros@0.27.2
 	strum_macros@0.28.0
 	subtle@2.6.1
-	sval@2.22.0
-	sval_buffer@2.22.0
-	sval_dynamic@2.22.0
-	sval_fmt@2.22.0
-	sval_json@2.22.0
-	sval_nested@2.22.0
-	sval_ref@2.22.0
-	sval_serde@2.22.0
 	svg_fmt@0.4.5
 	svgtypes@0.16.1
 	swash@0.2.10
@@ -623,7 +579,7 @@ CRATES="
 	sysinfo@0.31.4
 	sysinfo@0.39.6
 	system-fonts@0.1.2
-	taffy@0.13.0
+	taffy@0.16.1
 	tao-core-video-sys@0.2.0
 	tao-macros@0.1.4
 	tauri-winrt-notification@0.8.1
@@ -634,15 +590,14 @@ CRATES="
 	thiserror-impl@2.0.21
 	thiserror@1.0.69
 	thiserror@2.0.21
-	thread_local@1.1.10
 	tiff@0.11.3
 	time-core@0.1.9
 	time-macros@0.2.32
 	time@0.3.55
 	tiny-keccak@2.0.2
-	tiny-skia-path@0.11.4
-	tiny-skia@0.11.4
-	tinystr@0.8.4
+	tiny-skia-path@0.12.0
+	tiny-skia@0.12.0
+	tinystr@0.8.5
 	tinyvec@1.13.3
 	tokio@1.53.3
 	toml@0.8.23
@@ -656,19 +611,13 @@ CRATES="
 	toml_writer@1.1.3+spec-1.1.0
 	tracing-attributes@0.1.31
 	tracing-core@0.1.36
-	tracing-log@0.2.0
-	tracing-subscriber@0.3.23
 	tracing@0.1.44
 	ttf-parser@0.25.1
-	typeid@1.0.3
 	typenum@1.20.1
 	ucd-trie@0.1.7
 	uds_windows@1.2.1
 	unicase@2.10.0
-	unicode-bidi-mirroring@0.4.0
 	unicode-bidi@0.3.18
-	unicode-ccc@0.4.0
-	unicode-id@0.3.7
 	unicode-ident@1.0.27
 	unicode-linebreak@0.1.5
 	unicode-normalization@0.1.25
@@ -679,15 +628,11 @@ CRATES="
 	unicode-width@0.2.2
 	unicode-xid@0.2.6
 	url@2.5.8
-	usvg@0.46.0
+	usvg@0.49.0
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
 	uuid@1.28.0
 	v_frame@0.3.9
-	valuable@0.1.1
-	value-bag-serde1@1.14.1
-	value-bag-sval2@1.14.1
-	value-bag@1.14.1
 	version_check@0.9.5
 	vsimd@0.8.0
 	vswhom-sys@0.1.3
@@ -718,15 +663,15 @@ CRATES="
 	webview2-com-sys@0.39.1
 	webview2-com@0.39.1
 	weezl@0.1.12
-	wgpu-core-deps-apple@29.0.4
-	wgpu-core-deps-emscripten@29.0.4
-	wgpu-core-deps-wasm@29.0.4
-	wgpu-core-deps-windows-linux-android@29.0.4
-	wgpu-core@29.0.4
-	wgpu-hal@29.0.4
-	wgpu-naga-bridge@29.0.4
-	wgpu-types@29.0.4
-	wgpu@29.0.4
+	wgpu-core-deps-apple@30.0.2
+	wgpu-core-deps-emscripten@30.0.2
+	wgpu-core-deps-wasm@30.0.2
+	wgpu-core-deps-windows-linux-android@30.0.2
+	wgpu-core@30.0.2
+	wgpu-hal@30.0.2
+	wgpu-naga-bridge@30.0.2
+	wgpu-types@30.0.2
+	wgpu@30.0.2
 	which@8.0.6
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
@@ -810,7 +755,7 @@ CRATES="
 	yazi@0.2.1
 	yeslogic-fontconfig-sys@6.0.1
 	yoke-derive@0.8.4
-	yoke@0.8.3
+	yoke@0.8.4
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
 	zbus@5.19.0
@@ -829,8 +774,8 @@ CRATES="
 	zeroize@1.9.1
 	zeroize_derive@1.5.0
 	zerotrie@0.2.5
-	zerovec-derive@0.11.6
-	zerovec@0.11.8
+	zerovec-derive@0.11.7
+	zerovec@0.11.9
 	zlib-rs@0.6.8
 	zmij@1.0.23
 	zune-core@0.5.3
@@ -843,10 +788,42 @@ CRATES="
 
 declare -A GIT_CRATES=(
 	[alacritty_terminal]='https://github.com/ELY-Open-Source/alacritty;a322b1b279168222bcad4b211dcdb04315524bcf;alacritty-%commit%/alacritty_terminal'
-	[ely-gpui-component]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;294a8323c08a06bd8e7782d16acee43b6bb0c5eb;Ely-GPUI-Components-%commit%'
-	[gpui-pre-linux]='https://github.com/ELY-Open-Source/gpui-pre-linux;dec22d23e56c01af0163bc845bb66628095d959b;gpui-pre-linux-%commit%'
-	[gpui-pre-macos]='https://github.com/ELY-Open-Source/gpui-pre-macos;b3e25d5c00b0e97c5c8f2e3fe0c22da16aa293bb;gpui-pre-macos-%commit%'
-	[gpui-pre-windows]='https://github.com/ELY-Open-Source/gpui-pre-windows;0b74ab730f360e83b0aa914c25d95a088e24da4f;gpui-pre-windows-%commit%'
+	[ely-account]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-account'
+	[ely-agent]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-agent'
+	[ely-calendar]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-calendar'
+	[ely-canvas]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-canvas'
+	[ely-charts]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-charts'
+	[ely-chat]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-chat'
+	[ely-collab]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-collab'
+	[ely-core]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-core'
+	[ely-dashboard]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-dashboard'
+	[ely-debug]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-debug'
+	[ely-desktop]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-desktop'
+	[ely-devtools]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-devtools'
+	[ely-documents]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-documents'
+	[ely-editor]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-editor'
+	[ely-files]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-files'
+	[ely-finance]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-finance'
+	[ely-generative]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-generative'
+	[ely-git]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-git'
+	[ely-gpui-component]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%'
+	[ely-interaction]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-interaction'
+	[ely-mail]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-mail'
+	[ely-maps]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-maps'
+	[ely-media]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-media'
+	[ely-messaging]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-messaging'
+	[ely-misc]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-misc'
+	[ely-onboarding]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-onboarding'
+	[ely-project]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-project'
+	[ely-rendering]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-rendering'
+	[ely-settings]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-settings'
+	[ely-terminal]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-terminal'
+	[ely-tooling]='https://github.com/ELY-Open-Source/Ely-GPUI-Components;c406cdefe2ac2395bb72fa9d2b08c93f3711406f;Ely-GPUI-Components-%commit%/crates/ely-tooling'
+	[gpui-pre]='https://github.com/ELY-Open-Source/ely-gpui-pre;95b1ddd314480b73d5e002a3918aef30c941d9cd;ely-gpui-pre-%commit%/gpui-pre'
+	[gpui-pre-d3d11]='https://github.com/ELY-Open-Source/ely-gpui-pre;95b1ddd314480b73d5e002a3918aef30c941d9cd;ely-gpui-pre-%commit%/gpui-pre-d3d11'
+	[gpui-pre-linux]='https://github.com/ELY-Open-Source/ely-gpui-pre;95b1ddd314480b73d5e002a3918aef30c941d9cd;ely-gpui-pre-%commit%/gpui-pre-linux'
+	[gpui-pre-macos]='https://github.com/ELY-Open-Source/ely-gpui-pre;95b1ddd314480b73d5e002a3918aef30c941d9cd;ely-gpui-pre-%commit%/gpui-pre-macos'
+	[gpui-pre-windows]='https://github.com/ELY-Open-Source/ely-gpui-pre;95b1ddd314480b73d5e002a3918aef30c941d9cd;ely-gpui-pre-%commit%/gpui-pre-windows'
 	[vte]='https://github.com/ELY-Open-Source/vte;8fa83a9b51cadcad3269e1ef3ab059672d875983;vte-%commit%'
 )
 

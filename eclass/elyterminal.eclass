@@ -14,7 +14,7 @@ case ${EAPI} in
 	*) die "Unsupported EAPI ${EAPI}" ;;
 esac
 
-RUST_MIN_VER="1.95.0"
+RUST_MIN_VER="1.100.0"
 inherit cargo desktop xdg
 if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
@@ -69,7 +69,7 @@ elyterminal_src_prepare() {
 		local crate uri commit dir
 		for crate in "${!GIT_CRATES[@]}"; do
 			IFS=";" read -r uri commit dir <<< "${GIT_CRATES[${crate}]}"
-			sed -i "s|git = \"${uri}\\.git\", rev = \"${commit}\"|path = \"${WORKDIR}/${dir//%commit%/${commit}}\"|" \
+			sed -i "/^${crate}[[:space:]]*=/s|git = \"${uri}\\(\\.git\\)\\?\", rev = \"${commit}\"|path = \"${WORKDIR}/${dir//%commit%/${commit}}\"|" \
 				Cargo.toml || die
 		done
 		cargo_update_crates
