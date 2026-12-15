@@ -123,9 +123,10 @@ ely-office_src_prepare() {
 			fi
 			# Use Gentoo's shared OpenSSL instead of requiring libcrypto.a.
 			sed -i \
-				-e '/assert!(crypto\.is_file()/d' \
+				-e 's|crypto\.is_file()|true|' \
 				-e 's|println!("cargo:rustc-link-arg-bin={bin}={}", crypto\.display());|println!("cargo:rustc-link-arg-bin={bin}=-lcrypto");|' \
 				crates/ely-pdf-worker/build.rs || die
+			grep -q 'cargo:rustc-link-arg-bin={bin}=-lcrypto' crates/ely-pdf-worker/build.rs || die "Failed to patch libcrypto linkage"
 			;;
 	esac
 }

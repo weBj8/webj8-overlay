@@ -163,6 +163,11 @@ ely-office-lok_src_prepare() {
 	for p in "${office}"/patches/libreoffice/*.patch; do
 		git apply "${p}" || die "Failed to apply ${p##*/}"
 	done
+	# Source archives lack Git metadata used by CustomTarget_buildid.mk.
+	if [[ -f desktop/CustomTarget_buildid.mk ]]; then
+		sed -i "s|^desktop_buildid_ID := .*|desktop_buildid_ID := ${_ELY_LO_REV}|" desktop/CustomTarget_buildid.mk || die
+		grep -qx "desktop_buildid_ID := ${_ELY_LO_REV}" desktop/CustomTarget_buildid.mk || die "Failed to set built-in LibreOffice build ID"
+	fi
 	default
 }
 
