@@ -3,16 +3,16 @@
 
 EAPI=8
 
-LLVM_COMPAT=( 22 )
+LLVM_COMPAT=( 22 23 )
 PYTHON_COMPAT=( python3_{11..15} )
 inherit edo flag-o-matic llvm-r2 optfeature python-any-r1 wine
 
 WINE_GECKO=2.47.4
 WINE_MONO=11.3.0
-WINE_COMMIT="9f8c4ae4d35c7ff4153267aba9618c026f5f5583"
-STAGING_COMMIT="7426bb2fd765b7e3a9d37e61f30875ca76fa6098"
-# WineBuilder wine-osu-staging-11.22-1 / winello-v11.22-1.
-OSU_PATCHES_COMMIT="2dd71bd943a695821642bac68f84aa79e1887a3d"
+WINE_COMMIT="c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32"
+STAGING_COMMIT="dc3d298800f5e78ab6f44b0ab8c2f1da93473216"
+# WineBuilder wine-osu-staging-12.0-1 / winello-v12.0-1.
+OSU_PATCHES_COMMIT="f40c48c5abb50cbb0b14e5882891a0dd160007cd"
 WINE_P="wine-${WINE_COMMIT}"
 STAGING_P="wine-staging-${STAGING_COMMIT}"
 OSU_PATCHES_P="wine-osu-patches-${OSU_PATCHES_COMMIT}"
@@ -29,8 +29,8 @@ SRC_URI="
 	https://github.com/wine-staging/wine-staging/archive/${STAGING_COMMIT}.tar.gz -> ${P}-${STAGING_COMMIT}-staging.tar.gz
 	https://github.com/whrvt/wine-osu-patches/archive/${OSU_PATCHES_COMMIT}.tar.gz
 		-> ${P}-${OSU_PATCHES_COMMIT}-patch.tar.gz
-	https://raw.githubusercontent.com/KhronosGroup/Vulkan-Docs/v1.4.363/xml/vk.xml -> ${P}-vk.xml
-	https://raw.githubusercontent.com/KhronosGroup/Vulkan-Docs/v1.4.363/xml/video.xml -> ${P}-video.xml
+	https://raw.githubusercontent.com/KhronosGroup/Vulkan-Docs/v1.4.370/xml/vk.xml -> ${P}-vk.xml
+	https://raw.githubusercontent.com/KhronosGroup/Vulkan-Docs/v1.4.370/xml/video.xml -> ${P}-video.xml
 "
 S=${WORKDIR}/${WINE_P}
 
@@ -43,8 +43,8 @@ SLOT="${PV}"
 KEYWORDS="-* ~amd64 ~x86"
 IUSE="
 	+X +alsa bluetooth cups dbus dos +ffmpeg
-	+fontconfig +gecko gphoto2 +gstreamer kerberos +mono netapi
-	nls odbc opencl +opengl pcap perl pipewire +pulseaudio samba scanner
+	+fontconfig +gecko gphoto2 +gstreamer kerberos +lto +mono netapi
+	nls odbc opencl +opengl pcap perl pipewire +polly +pulseaudio samba scanner
 	+sdl selinux smartcard +ssl +truetype +udev usb v4l
 	+vulkan +wayland +xinerama
 "
@@ -147,7 +147,7 @@ BDEPEND="
 		llvm-core/clang:${LLVM_SLOT}=
 		llvm-core/lld:${LLVM_SLOT}=
 		llvm-core/llvm:${LLVM_SLOT}=
-		llvm-core/polly:${LLVM_SLOT}=
+		polly? ( llvm-core/polly:${LLVM_SLOT}= )
 	')
 	dev-vcs/git
 	sys-devel/bison
@@ -172,6 +172,15 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-8.13-rpath.patch
 	"${FILESDIR}"/${PN}-11.12-clang-full-lto.patch
 )
+
+pkg_pretend() {
+	wine_pkg_pretend
+
+	if [[ ${MERGE_TYPE} != binary ]] && use mingw; then
+		ewarn "${CATEGORY}/${PN} always builds PE modules with Clang (--with-mingw=clang)."
+		ewarn "Set '${CATEGORY}/${PN} -mingw' in package.use to skip pulling dev-util/mingw64-toolchain."
+	fi
+}
 
 pkg_setup() {
 	python-any-r1_pkg_setup
@@ -200,8 +209,8 @@ src_prepare() {
 	mapfile -d '' -t patchlist < <(
 		find "${patch_root}" -type f -name '*.patch' -print0 | LC_ALL=C sort -z -f
 	) || die
-	[[ ${#patchlist[@]} -eq 259 ]] ||
-		die "Expected 259 osu! patches, found ${#patchlist[@]}"
+	[[ ${#patchlist[@]} -eq 260 ]] ||
+		die "Expected 260 osu! patches, found ${#patchlist[@]}"
 	for patch in "${patchlist[@]}"; do
 		eapply --ignore-whitespace -Np1 "${patch}"
 	done
@@ -219,19 +228,47 @@ src_prepare() {
 }
 
 src_configure() {
-	local polly_lib
-	polly_lib=$(get_llvm_prefix -b)/$(get_libdir)/LLVMPolly.so
-	[[ -r ${polly_lib} ]] || die "Polly plugin not found: ${polly_lib}"
+	local common_cflags="-O3 -pipe -march=native -mtune=native -mfpmath=sse"
+	common_cflags+=" -fno-strict-aliasing -fwrapv -fno-semantic-interposition"
+	common_cflags+=" -mtls-dialect=gnu2 -ffunction-sections -fdata-sections"
+	common_cflags+=" -DNDEBUG -D_NDEBUG -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0"
+	common_cflags+=" -D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64"
 
-	local native_cflags="-O3 -pipe -fno-strict-aliasing -fwrapv"
-	native_cflags+=" -flto=full -fpass-plugin=${polly_lib} -mllvm -polly -D__LLD_LTO__"
+	local polly_flags=""
+	if use polly; then
+		local polly_lib
+		polly_lib=$(get_llvm_prefix -b)/$(get_libdir)/LLVMPolly.so
+		[[ -r ${polly_lib} ]] || die "Polly plugin not found: ${polly_lib}"
+		# Wrap -mllvm with -Xclang so cc1as ignores Polly options when assembling .S files.
+		polly_flags=" -fpass-plugin=${polly_lib} -Xclang -mllvm -Xclang -polly"
+		polly_flags+=" -Xclang -mllvm -Xclang -polly-vectorizer=stripmine"
+	fi
+
+	local native_cflags="${common_cflags}${polly_flags}"
+	local native_ldflags="-fuse-ld=lld -Wl,-O2,--sort-common,--as-needed,--gc-sections,--hash-style=gnu"
+	if use lto; then
+		native_cflags+=" -flto=full -D__LLD_LTO__"
+		native_ldflags+=" -flto=full -Wl,--lto-whole-program-visibility"
+	fi
 	local native_cxxflags=${native_cflags}
-	local native_ldflags="-flto=full -fuse-ld=lld -Wl,--lto-whole-program-visibility"
 
-	test-flag-CC ${native_cflags} || die "Clang does not accept native C LTO/Polly flags"
-	test-flag-CXX ${native_cxxflags} || die "Clang does not accept native C++ LTO/Polly flags"
+	local cross_cflags="-O3 -pipe -march=native -mtune=native -mfpmath=sse"
+	cross_cflags+=" -fno-strict-aliasing -fwrapv -ffunction-sections -fdata-sections"
+	cross_cflags+=" -DNDEBUG -D_NDEBUG -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0"
+	cross_cflags+=${polly_flags}
+	local cross_cxxflags=${cross_cflags}
+	local cross_ldflags="-Wl,/FILEALIGN:4096,/OPT:REF,/OPT:ICF,/HIGHENTROPYVA:NO"
+
+	test-flag-CC ${native_cflags} || die "Clang does not accept native C flags"
+	test-flag-CXX ${native_cxxflags} || die "Clang does not accept native C++ flags"
 	( LDFLAGS=${native_ldflags}; test-flag-CCLD ${native_cflags} ${native_ldflags} ) ||
-		die "Clang/LLD cannot link with native LTO/Polly flags"
+		die "Clang/LLD cannot link with native flags"
+	(
+		CC="${CC} -target x86_64-windows --no-default-config"
+		CXX="${CXX} -target x86_64-windows --no-default-config"
+		test-flag-CC ${cross_cflags} || die "Clang does not accept PE C flags"
+		test-flag-CXX ${cross_cxxflags} || die "Clang does not accept PE C++ flags"
+	)
 
 	local wineconfargs=(
 		$(use_enable gecko mshtml)
@@ -276,12 +313,47 @@ src_configure() {
 		')
 		$(usev !odbc ac_cv_lib_soname_odbc=)
 
+		# Force Clang PE compilation regardless of wine.eclass's +mingw default.
+		--with-mingw=clang
+		ac_cv_prog_x86_64_CC="${CC}"
+		ac_cv_prog_x86_64_CXX="${CXX}"
+		ac_cv_prog_i386_CC="${CC}"
+		ac_cv_prog_i386_CXX="${CXX}"
+		ac_cv_prog_aarch64_CC="${CC}"
+		ac_cv_prog_aarch64_CXX="${CXX}"
+		ac_cv_prog_arm64ec_CC="${CC}"
+		ac_cv_prog_arm64ec_CXX="${CXX}"
+
 		"CFLAGS=${native_cflags}"
 		"CXXFLAGS=${native_cxxflags}"
 		"LDFLAGS=${native_ldflags}"
+		"x86_64_CFLAGS=${cross_cflags}"
+		"x86_64_CXXFLAGS=${cross_cxxflags}"
+		"x86_64_LDFLAGS=${cross_ldflags}"
+		"i386_CFLAGS=${cross_cflags}"
+		"i386_CXXFLAGS=${cross_cxxflags}"
+		"i386_LDFLAGS=${cross_ldflags}"
 	)
 
 	wine_src_configure
+}
+
+src_compile() {
+	if use lto; then
+		# Compile host build tools without LTO/Polly to cut build time.
+		local tools_flags=(
+			CFLAGS="-O1 -pipe -fno-lto"
+			CXXFLAGS="-O1 -pipe -fno-lto"
+			LDFLAGS="-fuse-ld=lld -fno-lto"
+		)
+		if use abi_x86_64 && use abi_x86_32 && use !wow64; then
+			emake -C ../build64 tools "${tools_flags[@]}"
+		else
+			emake tools "${tools_flags[@]}"
+		fi
+	fi
+
+	wine_src_compile
 }
 
 src_install() {
@@ -290,7 +362,30 @@ src_install() {
 		${WINE_PREFIX}/bin/{function_grep.pl,wine{dump,maker}}
 	)
 
-	wine_src_install
+	if use mingw && use strip; then
+		# wine.eclass runs mingw32-strip when USE=mingw, which breaks lld-link PE files and .a archives.
+		local llvm_strip=$(get_llvm_prefix -b)/bin/llvm-strip
+		local shim_dir=${T}/pe-strip
+		local shim=${shim_dir}/$(usex arm64 aarch64 $(usex abi_x86_64 x86_64 i686)-w64-mingw32-strip)
+		mkdir -p "${shim_dir}" || die
+		cat > "${shim}" <<-EOF || die
+			#!/usr/bin/env bash
+			set -euo pipefail
+			targets=()
+			for arg in "\$@"; do
+				case \${arg} in
+					--strip-unneeded|*.a) ;;
+					*) targets+=("\${arg}") ;;
+				esac
+			done
+			(( \${#targets[@]} )) && exec "${llvm_strip}" --strip-unneeded "\${targets[@]}"
+			exit 0
+		EOF
+		chmod +x "${shim}" || die
+		PATH="${shim_dir}:${PATH}" wine_src_install
+	else
+		wine_src_install
+	fi
 
 	dodoc ANNOUNCE* AUTHORS README* documentation/README*
 }

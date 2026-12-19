@@ -28,6 +28,7 @@ pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
     <flag name="pcap">Support packet capture software (e.g.
     wireshark)</flag>
     <flag name="pipewire">Enable the native PipeWire audio driver</flag>
+    <flag name="polly">Enable LLVM Polly polyhedral loop optimizations</flag>
     <flag name="perl">Install helpers that require perl
     (winedump/winemaker)</flag>
     <flag name="samba">Pull in
